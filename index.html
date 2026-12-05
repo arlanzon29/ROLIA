@@ -8,8 +8,9 @@
 :root{--acc:#8a7a4a;--ink:#d9d2c0;--dim:#8f9088}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#14161a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding:0 14px 80px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e0f11;border-top:1px solid var(--acc)}
-nav button{flex:1;border:0;background:none;color:var(--dim);font:inherit;font-size:15px;padding:16px 0;letter-spacing:.08em;text-transform:uppercase}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e0f11;border-top:1px solid var(--acc);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1 1 0;min-width:0;border:0;background:none;color:var(--dim);font:inherit;font-size:12px;padding:16px 2px;letter-spacing:0;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav button[data-t="p"]{flex-grow:1.5}
 nav button.on{color:var(--ink);background:#1d2024}
 h1{font-weight:normal;letter-spacing:.15em;text-transform:uppercase;font-size:14px;color:var(--acc);text-align:center;margin:18px 0 12px}
 .pad{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px;margin:0 auto}
