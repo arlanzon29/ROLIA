@@ -56,6 +56,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Estructura: `index.html`, `qr/`, `historias/olvido.md`, `personajes.md`, `CLAUDE.md`.
 - Git: en la carpeta del proyecto git pide `-c safe.directory=D:/IA/rol` (el disco no guarda propietario); no se tocó la config global.
 - QR en `qr/` (PNG y SVG, comprobados): `web` → https://arlanzon29.github.io/ROLIA/ (común a todas las historias); `olvido` → guion del Máster.
+- Prueba de conexión con Claude: `historias/prueba.md` (Claude debe responder "Prueba completada.") y su QR `qr/prueba.png`. Los QR se descargan desde https://arlanzon29.github.io/ROLIA/qr/<nombre>.png
 - Pendiente: probar la escena 1 con Claude en el móvil.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
