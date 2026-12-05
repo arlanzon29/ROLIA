@@ -1,0 +1,57 @@
+# Notas del proyecto
+
+- Objetivo: crear un md con un juego de rol cuyo máster sea Claude.
+- Se jugará desde la app de Claude para Android, en modo conversación.
+- Forma de pasárselo a Claude: un fichero md, una dirección (URL) al md o un QR con esa dirección.
+- Ambientación: Cthulhu.
+- Método de juego: basado en El rastro de Cthulhu (GUMSHOE).
+- Historia: hay varias historias arquetípicas; la inicial es "La casa Corbitt" (The Haunting). Haremos una versión propia inspirada en ella (sin copiar el texto original).
+- No escribir mucho.
+- Ver la posibilidad de componentes físicos, sobre todo impresos: fichas de investigadores, localizaciones, y lo que vaya bien.
+- Lo impreso, idealmente en formato carta. Los investigadores van numerados P1 a P7 en sus cartas, y el Máster dice a los jugadores que cojan las cartas P1 a P7 para escoger personaje.
+- Los investigadores van prefijados (no hay creación de personaje). Empezamos por ellos.
+- Creado `personajes.md` con 7 investigadores: periodista, historiadora, médico, ex militar, anticuario, detective privado y monja.
+- Estudiar la posibilidad de poder decir algo a un personaje en concreto (a los jugadores, es decir, a los investigadores).
+- Puede haber n jugadores (de uno a varios), cada uno con su investigador.
+- Lo más sencillo: un único móvil / un solo chat compartido; cada jugador dice su nombre antes de hablar.
+- Mensajes secretos a un jugador: mediante unos cascos (el jugador se los pone y solo él oye).
+- La pantalla sí muestra la transcripción en el modo de voz. Para ocultar un secreto: el Máster pone unas 15 líneas en blanco después del texto secreto (para que se desplace y quede fuera de la pantalla), y debe tener instrucción de no leerlas en voz alta.
+- Al menos 6 investigadores. No son obligatorios (el jugador elige cuáles usar) y sirven para todas las aventuras, no solo para la primera.
+
+## Localizaciones (cartas L1 a L5) de La casa de la calle del Olvido
+
+Hay dos tipos de ubicaciones: genéricas (valen para todas las historias) y propias (solo de una historia).
+
+Se mantiene la misma numeración L1 a L5 para todas.
+Cada carta de localización lleva como mínimo el código y el nombre (ej. "L1 · Oficina de la inmobiliaria"); si lleva ilustración, mejor. Lo que se puede investigar en cada sitio lo guarda el Máster en el md.
+El Máster dice a los jugadores que empiecen en la localización L1 (se coloca esa carta sobre la mesa).
+
+- L1: oficina de la empresa inmobiliaria (propia de esta historia)
+- L2: la casa de la calle del Olvido (propia de esta historia)
+- L3: la biblioteca (genérica)
+- L4: la parroquia (genérica)
+- L5: el bar del barrio, donde hablan los vecinos (genérica)
+
+## Historia inicial: La casa de la calle del Olvido
+
+- Gancho: un propietario contrata a los investigadores; su casa lleva años vacía porque las familias que la alquilan huyen o sufren desgracias. Quiere saber por qué antes de venderla.
+- Investigación:
+  - Hemeroteca: un inquilino, Elías Varela, murió en la casa hace décadas, acusado de prácticas extrañas.
+  - Registro / iglesia: Varela perteneció a una cofradía disuelta que aún tiene miembros.
+  - Vecinos: ruidos, olor a tierra húmeda, luz en el sótano.
+- La casa: objetos que se mueven, presencias, puerta del sótano tapiada. Detrás, el cuerpo momificado de Varela, que sigue "vivo" y se alimenta de los inquilinos.
+- Clímax: el espíritu ataca. Hay que destruir su cuerpo (quemarlo) y su libro de rituales.
+- Final: la casa queda en paz, pero la cofradía sigue activa (gancho para la siguiente historia).
+
+## Estado actual (qué hemos hecho)
+
+- Todo digital: el papel desaparece. Las cartas (investigadores, lugares, secretos) viven en una web para el móvil: `index.html` (un solo fichero, sin dependencias). Se subirá a GitHub Pages.
+- La web admite varias historias: al abrirla se elige una (o se enlaza con `#olvido`). Investigadores y lugares genéricos (L3 a L5) son comunes; L1, L2 y los secretos son de cada historia (bloque `ST` en el script).
+- Web: pestañas Investigadores (carta con ilustración SVG, puntos de habilidad y Salud/Estabilidad/Cordura con +/-), Lugares, Secretos e Historias.
+- Secretos: cartas genéricas S1 a S8; el texto lo muestra la web. El Máster dice "[Investigador], mira el secreto S[n]". Sustituye a los cascos y a las líneas en blanco.
+- Investigadores con nombre fijado en la carta (ver `personajes.md`): P1 Julián Cortés, P2 Clara Montalbán, P3 Andrés Vidal, P4 Mateo Roldán, P5 Baltasar Ugarte, P6 Elvira Quirós (detective privada), P7 Inés Alarcón. Los jugadores dicen al Máster qué carta han escogido.
+- `historias/olvido.md`: guion del Máster para probar la escena 1 (oficina de la inmobiliaria). Cada investigador usa una habilidad suya. Su URL de la web está "pendiente".
+- Estructura: `index.html`, `historias/olvido.md`, `personajes.md`, `CLAUDE.md`.
+- Pendiente: subir a GitHub Pages, poner la URL en el guion, generar QR (uno por historia para el Máster, otro para la web), probar la escena 1 con Claude en el móvil.
+- Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
+- Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.

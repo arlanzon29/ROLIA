@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La casa de la calle del Olvido</title>
+<style>
+:root{--acc:#8a7a4a;--ink:#d9d2c0;--dim:#8f9088}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#14161a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding:0 14px 80px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e0f11;border-top:1px solid var(--acc)}
+nav button{flex:1;border:0;background:none;color:var(--dim);font:inherit;font-size:15px;padding:16px 0;letter-spacing:.08em;text-transform:uppercase}
+nav button.on{color:var(--ink);background:#1d2024}
+h1{font-weight:normal;letter-spacing:.15em;text-transform:uppercase;font-size:14px;color:var(--acc);text-align:center;margin:18px 0 12px}
+.pad{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px;margin:0 auto}
+.pad.s{grid-template-columns:repeat(4,1fr)}
+.pad button,.btn{font:inherit;background:#1d2024;color:var(--ink);border:1px solid var(--acc);border-radius:8px;padding:14px 6px;font-size:16px}
+.pad.s button{font-size:22px;padding:18px 0}
+.pad b{color:var(--acc)}
+.card{max-width:420px;margin:0 auto;background:linear-gradient(160deg,#23272c,#16181b);border:2px solid var(--acc);border-radius:14px;padding:14px;position:relative}
+.head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--acc);padding-bottom:6px;margin-bottom:10px}
+.code{font-size:30px;font-weight:bold;color:var(--acc)}
+.name{font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.art{border:1px solid var(--acc);background:#101214;margin-bottom:10px;aspect-ratio:200/135}
+.art.l{aspect-ratio:1/1.05}
+.art svg{width:100%;height:100%;display:block}
+.sec{margin:8px 0 2px;color:var(--acc);font-variant:small-caps;letter-spacing:.06em;font-size:15px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:18px}
+.row .ctl{display:flex;align-items:center;gap:10px}
+.row .ctl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--acc);background:#1d2024;color:var(--ink);font-size:20px;padding:0}
+.row .v{min-width:48px;text-align:center}
+.sub{color:var(--dim);font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:-4px 0 8px}
+.bg{font-style:italic;color:var(--dim);margin-top:12px;font-size:16px}
+.tag{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;border:1px solid}
+.tag.own{color:#d9b44a;border-color:#d9b44a;background:#2a2412}
+.tag.gen{color:#9fb8ad;border-color:#4d6b5e;background:#16221d}
+.back{display:block;margin:0 auto 12px;max-width:420px;width:100%}
+.q{font-size:100px;color:var(--acc);text-align:center;line-height:1.1}
+.secret{font-size:21px;line-height:1.45;margin:10px 0 16px}
+.reset{margin:16px auto 0;display:block;font-size:13px;color:var(--dim);background:none;border:1px solid #333}
+.hide{display:none}
+</style>
+</head>
+<body>
+<h1 id="ttl"></h1>
+<main id="main"></main>
+<nav><button data-t="p">Investigadores</button><button data-t="l">Lugares</button><button data-t="s">Secretos</button><button data-t="h">Historias</button></nav>
+<script>
+const G="#8a7a4a",D="#2a2e33",K="#d9d2c0",Y="#e0b84a";
+const bust=(extra,top="")=>`<svg viewBox="0 -8 200 135" preserveAspectRatio="xMidYMid slice"><g transform="translate(-30,-15) scale(1.3)"><circle cx="100" cy="48" r="42" fill="#181b1e" stroke="${G}" stroke-width="1"/><g stroke="${G}" stroke-width="1.5" stroke-linejoin="round"><path d="M64 90Q64 58 100 56Q136 58 136 90Z" fill="${D}"/><circle cx="100" cy="36" r="14" fill="${D}"/>${top}${extra}</g></g></svg>`;
+const bk=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const shelf=()=>{let s="";for(let r=0;r<4;r++){const y=30+r*48;let x=22;for(let i=0;i<9;i++){const w=7+(i*5+r*3)%6,h=30+(i*7+r*5)%14;s+=bk(x,y+40-h,w,h,i%3==0?G:i%3==1?"#4a4d52":K);x+=w+2;}s+=`<rect x="18" y="${y+40}" width="164" height="4" fill="${G}"/>`;}return s;};
+const ILL={
+P1:bust(`<g fill="${K}" stroke="none"><rect x="26" y="52" width="40" height="26" rx="3" fill="${G}"/><circle cx="46" cy="65" r="9" fill="#101214"/><circle cx="46" cy="65" r="5" fill="${K}"/><rect x="32" y="47" width="10" height="5" fill="${G}"/></g><rect x="140" y="54" width="26" height="30" fill="${K}" stroke="${G}"/><path d="M146 62H160M146 68H160M146 74H156" stroke="#101214"/>`,`<path d="M84 34Q100 16 116 34Z" fill="${D}"/><path d="M80 34H120" />`),
+P2:bust(`<g fill="${G}"><rect x="138" y="62" width="34" height="8" fill="${K}"/><rect x="140" y="54" width="30" height="8" fill="${G}"/><rect x="138" y="70" width="34" height="8" fill="${G}"/><rect x="141" y="78" width="28" height="7" fill="${K}"/></g><g fill="none"><circle cx="94" cy="36" r="5"/><circle cx="106" cy="36" r="5"/><path d="M99 36H101"/></g>`,`<circle cx="100" cy="20" r="8" fill="${D}"/>`),
+P3:bust(`<rect x="136" y="60" width="38" height="26" rx="3" fill="${G}"/><path d="M146 60V54H164V60" fill="none"/><path d="M155 66V80M148 73H162" stroke="${K}" stroke-width="3"/><circle cx="100" cy="26" r="5" fill="${K}"/><path d="M100 56L90 70M100 56L110 70" stroke="${K}"/>`),
+P4:bust(`<g fill="${K}" stroke="none"><rect x="97" y="64" width="6" height="10" rx="1"/><circle cx="100" cy="82" r="0"/></g><path d="M100 56V64" stroke="${K}"/>`,`<path d="M82 36A18 20 0 0 1 118 36Z" fill="#3b4a3f"/><path d="M78 37H122" stroke-width="3"/>`),
+P5:bust(`<g fill="${G}"><path d="M142 78H168L164 66H146Z"/><path d="M150 66Q155 52 160 66"/><rect x="152" y="82" width="6" height="4"/></g><path d="M155 52Q150 44 156 38Q162 46 155 52Z" fill="${Y}" stroke="none"/><rect x="28" y="62" width="32" height="22" fill="${K}"/><path d="M34 68H54M34 74H54" stroke="#101214"/>`,`<path d="M86 28Q100 20 114 28L116 34H84Z" fill="${D}"/>`),
+P6:bust(`<circle cx="152" cy="44" r="16" fill="none" stroke="${K}" stroke-width="3"/><circle cx="152" cy="44" r="13" fill="#2a3a44" stroke="none"/><path d="M164 56L180 78" stroke="${K}" stroke-width="5"/>`,`<ellipse cx="100" cy="29" rx="26" ry="5" fill="#101214"/><path d="M85 29Q86 12 100 12Q114 12 115 29Z" fill="#101214"/><path d="M86 25H114" stroke="${K}"/>`),
+P7:bust(`<path d="M100 62V84M92 70H108" stroke="${K}" stroke-width="3"/>`,`<path d="M80 52Q78 16 100 14Q122 16 120 52L132 70H68Z" fill="#101214"/><circle cx="100" cy="38" r="12" fill="${K}" stroke="none"/>`)
+};
+const sv=b=>`<svg viewBox="0 0 200 230" preserveAspectRatio="xMidYMid slice"><rect width="200" height="230" fill="#14171a"/><circle cx="150" cy="40" r="16" fill="${K}" opacity=".85"/>${b}</svg>`;
+ILL.L1=sv(`<rect y="196" width="200" height="34" fill="#0b0c0e"/><rect x="30" y="80" width="140" height="116" fill="${D}" stroke="${G}" stroke-width="2"/><rect x="30" y="68" width="140" height="12" fill="${G}"/><rect x="88" y="140" width="24" height="56" fill="#0b0c0e" stroke="${G}"/>${[44,126].map(x=>`<rect x="${x}" y="100" width="30" height="30" fill="#0b0c0e" stroke="${G}"/>`).join("")}<rect x="36" y="86" width="64" height="4" fill="${K}" opacity=".7"/><path d="M40 205V150" stroke="${K}" stroke-width="3"/><rect x="14" y="150" width="52" height="30" fill="${K}"/><text x="40" y="162" font-size="9" text-anchor="middle" fill="#101214" font-family="Georgia" font-weight="bold">SE VENDE</text><text x="40" y="174" font-size="7" text-anchor="middle" fill="#101214" font-family="Georgia">Inmobiliaria</text>`);
+ILL.L2=sv(`<path d="M0 200H200V230H0Z" fill="#0b0c0e"/><path d="M110 200V150M110 170L90 150M110 160L134 140M110 150L100 130" stroke="${G}" stroke-width="3" fill="none"/><path d="M30 200V110L100 60L170 110V200Z" fill="${D}" stroke="${G}" stroke-width="2"/><path d="M22 112L100 52L178 112" fill="none" stroke="${G}" stroke-width="4"/><rect x="82" y="130" width="14" height="40" fill="#0b0c0e" stroke="${G}"/><rect x="48" y="118" width="24" height="26" fill="#0b0c0e" stroke="${G}"/><rect x="128" y="118" width="24" height="26" fill="#0b0c0e" stroke="${G}"/><rect x="92" y="88" width="16" height="16" fill="#0b0c0e" stroke="${G}"/><rect x="52" y="184" width="30" height="14" fill="${Y}" stroke="${G}"/><path d="M67 184V198M52 191H82" stroke="#101214"/><rect x="130" y="180" width="8" height="20" fill="#101214" opacity="0"/>`);
+ILL.L3=sv(`<rect x="12" y="20" width="176" height="200" fill="#1c1f23" stroke="${G}" stroke-width="2"/>${shelf()}`);
+ILL.L4=sv(`<path d="M0 205H200V230H0Z" fill="#0b0c0e"/><rect x="20" y="130" width="90" height="75" fill="${D}" stroke="${G}" stroke-width="2"/><path d="M14 130L65 100L116 130Z" fill="${D}" stroke="${G}" stroke-width="2"/><rect x="120" y="80" width="46" height="125" fill="${D}" stroke="${G}" stroke-width="2"/><path d="M114 80L143 30L172 80Z" fill="#101214" stroke="${G}" stroke-width="2"/><path d="M143 30V8M136 16H150" stroke="${K}" stroke-width="3"/><path d="M132 120V96A11 11 0 0 1 154 96V120Z" fill="#0b0c0e" stroke="${G}"/><circle cx="143" cy="108" r="4" fill="${G}"/><path d="M52 205V170A13 13 0 0 1 78 170V205Z" fill="#0b0c0e" stroke="${G}"/><path d="M30 190V160A6 6 0 0 1 42 160V190ZM88 190V160A6 6 0 0 1 100 160V190Z" fill="${Y}" opacity=".8"/><circle cx="143" cy="150" r="9" fill="none" stroke="${G}"/>`);
+ILL.L5=sv(`<rect y="60" width="200" height="6" fill="${G}"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${20+i*24}" y="${38}" width="8" height="22" rx="2" fill="${i%2?K:G}" opacity=".8"/>`).join("")}<path d="M100 66V86" stroke="${G}" stroke-width="2"/><rect x="90" y="86" width="20" height="26" rx="3" fill="${Y}" stroke="${G}" stroke-width="2"/><circle cx="100" cy="99" r="30" fill="${Y}" opacity=".12"/><rect x="0" y="150" width="200" height="14" fill="${G}"/><rect x="0" y="164" width="200" height="66" fill="${D}" stroke="${G}"/>${[40,100,160].map(x=>`<path d="M${x} 200V215M${x-12} 200H${x+12}" stroke="${K}" stroke-width="3"/><rect x="${x-12}" y="194" width="24" height="6" fill="${K}"/>`).join("")}<rect x="140" y="132" width="8" height="18" rx="2" fill="${K}"/><rect x="60" y="136" width="14" height="14" fill="none" stroke="${K}" stroke-width="2"/>`);
+const P=[
+["P1","Periodista","Documentación 3, Charla 2, Intuición 1","Sigilo 4, Atletismo 3",6,8,7,"Siempre llega donde no le llaman y vuelve con la noticia."],
+["P2","Historiadora","Documentación 3, Lenguas 2, Ocultismo 1","Preparación 4, Atletismo 2",5,9,8,"Conoce los archivos mejor que a la gente."],
+["P3","Médico","Medicina 3, Psicología 2, Charla 1","Primeros auxilios 4, Atletismo 2",6,8,8,"Ha visto morir a mucha gente y cree que ya lo ha visto todo."],
+["P4","Ex militar","Intuición 2, Charla 1, Mecánica 1","Combate 5, Atletismo 4",9,7,6,"Volvió de la guerra, pero no del todo."],
+["P5","Anticuario","Antigüedades 3, Ocultismo 2, Lenguas 1","Preparación 3, Sigilo 2",5,8,7,"Compra libros raros y no siempre pregunta de dónde vienen."],
+["P6","Detective privada","Intuición 3, Charla 2, Documentación 1","Sigilo 4, Combate 3, Atletismo 3",7,8,7,"Cobra por callarse, y a veces calla gratis."],
+["P7","Monja","Teología 3, Psicología 2, Lenguas 1 (latín)","Primeros auxilios 3, Voluntad 4",5,10,9,"Su fe se ha puesto a prueba más veces de las que admite."]];
+const L=[["L1","Oficina de la inmobiliaria",1],["L2","La casa de la calle del Olvido",1],["L3","La biblioteca",0],["L4","La parroquia",0],["L5","El bar del barrio",0]];
+
+const NOM={"P1":"Julián Cortés","P2":"Clara Montalbán","P3":"Andrés Vidal","P4":"Mateo Roldán","P5":"Baltasar Ugarte","P6":"Elvira Quirós","P7":"Inés Alarcón"};
+const SEC={
+1:"Ferrer lleva en el bolsillo una llave pequeña, distinta de las demás. Es la del sótano. No quiere que la veáis.",
+2:"Ferrer sueña cada noche con una voz bajo el suelo que repite: «Ven». Cree que lo está llamando.",
+3:"El colgante está caliente al tacto, como si latiera. Notas que algo, lejos de aquí, sabe que lo tienes."
+};
+const $=s=>document.querySelector(s),main=$("#main");
+const mem={};const store={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return mem[k]||null}},set:(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ST={olvido:{t:"La casa de la calle del Olvido",own:[["L1","Oficina de la inmobiliaria",1],["L2","La casa de la calle del Olvido",1]],art:{L1:ILL.L1,L2:ILL.L2},sec:SEC}};
+const GEN=L.filter(l=>!l[2]);
+let story=null,tab="p";
+{const f=location.hash.slice(1),s=store.get("story");story=ST[f]?f:ST[s]?s:null}
+const locs=()=>[...ST[story].own,...GEN];
+const art=c=>ST[story].art[c]||ILL[c];
+function setStory(k){story=k;store.set("story",k);try{location.hash=k||""}catch(e){}}
+function home(){
+ showTitle("Elige la historia");
+ main.innerHTML=`<div class="pad" style="grid-template-columns:1fr">${Object.keys(ST).map(k=>`<button data-k="${k}">${ST[k].t}</button>`).join("")}</div>`;
+ main.querySelectorAll("button").forEach(b=>b.onclick=()=>{setStory(b.dataset.k);list()});
+}
+function skills(s){return s.split(", ").map(x=>{const m=x.match(/^(.*?) (\d+)(.*)$/);return{n:m[1]+(m[3]||""),v:+m[2]}})}
+function state(p){let s=store.get("inv_"+p[0]);if(!s){s={Salud:p[4],Estabilidad:p[5],Cordura:p[6],sk:{}};[...skills(p[2]),...skills(p[3])].forEach(k=>s.sk[k.n]=k.v);store.set("inv_"+p[0],s)}return s}
+function showTitle(t){$("#ttl").textContent=t}
+function list(){
+ if(!story){home();return}
+ showTitle(ST[story].t);
+ if(tab==="p"){main.innerHTML=`<div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div>`;
+  main.querySelectorAll("button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i));}
+ else if(tab==="l"){main.innerHTML=`<div class="pad">${locs().map((l,i)=>`<button data-i="${i}"><b>${l[0]}</b><br>${l[1]}</button>`).join("")}</div>`;
+  main.querySelectorAll("button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));}
+ else{main.innerHTML=`<div class="pad s">${[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">S${n}</button>`).join("")}</div>`;
+  main.querySelectorAll("button").forEach(b=>b.onclick=()=>secCard(+b.dataset.n));}
+}
+function back(){return `<button class="btn back">← Volver</button>`}
+function invCard(i){
+ const p=P[i];const s=state(p);
+ const stat=k=>`<div class="row"><span>${k}</span><span class="ctl"><button data-k="${k}" data-d="-1">−</button><span class="v">${s[k]}</span><button data-k="${k}" data-d="1">+</button></span></div>`;
+ const sk=(t)=>skills(t).map(k=>`<div class="row"><span>${k.n}</span><span class="ctl"><button data-s="${k.n}" data-d="-1">−</button><span class="v">${s.sk[k.n]} / ${k.v}</span><button data-s="${k.n}" data-d="1">+</button></span></div>`).join("");
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div><div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="bg">${p[7]}</div></div><button class="btn reset">Restablecer ficha</button>`;
+ main.querySelector(".back").onclick=list;
+ main.querySelector(".reset").onclick=()=>{delete mem["inv_"+p[0]];try{localStorage.removeItem("inv_"+p[0])}catch(e){}invCard(i)};
+ main.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
+  const d=+b.dataset.d;
+  if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d)}
+  else{const mx=[...skills(p[2]),...skills(p[3])].find(k=>k.n===b.dataset.s).v;s.sk[b.dataset.s]=Math.min(mx,Math.max(0,s.sk[b.dataset.s]+d))}
+  store.set("inv_"+p[0],s);invCard(i)});
+}
+function locCard(i){
+ const l=locs()[i];
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="code">${l[0]}</span><span class="name">${l[1]}</span></div><div class="art l">${art(l[0])}</div><span class="tag ${l[2]?"own":"gen"}">${l[2]?"Propia de la historia":"Genérica"}</span></div>`;
+ main.querySelector(".back").onclick=list;
+}
+function secCard(n){
+ main.innerHTML=`<div class="card"><div class="head"><span class="code">S${n}</span><span class="name">Secreto</span></div><div class="secret">${ST[story].sec[n]||"Este secreto aún no existe."}</div><button class="btn back" style="margin:0">Ocultar</button></div>`;
+ main.querySelector(".back").onclick=list;
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="h"){setStory(null);list();return}tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));list()});
+document.querySelector('nav button[data-t="p"]').classList.add("on");
+list();
+</script>
+</body>
+</html>
