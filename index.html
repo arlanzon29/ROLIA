@@ -114,10 +114,12 @@ function list(){
   main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i,true));
   main.querySelector(".share").onclick=()=>qrCard();main.querySelector(".claude").onclick=()=>{const c=ST[story].claude;qrCard(c,"Guion para Claude","Copia el guion y pégalo en un chat escrito de Claude. Cuando conteste, pasa al modo de voz.")};main.querySelector(".home").onclick=()=>{setStory(null);list()};}
  else if(tab==="p"){invCard(me(),false)}
- else if(tab==="l"){main.innerHTML=`<div class="pad">${locs().map((l,i)=>`<button data-i="${i}"><b>${l[0]}</b><br>${l[1]}</button>`).join("")}</div>`;
-  main.querySelectorAll("button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));}
- else{main.innerHTML=`<div class="pad s">${[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">S${n}</button>`).join("")}</div>`;
-  main.querySelectorAll("button").forEach(b=>b.onclick=()=>secCard(+b.dataset.n));}
+ else if(tab==="l"){const ml=myLocs();main.innerHTML=`<div class="pad" style="grid-template-columns:1fr">${locs().map((l,i)=>ml.includes(i+1)?`<button data-i="${i}"><b>${l[0]}</b> · ${l[1]}</button>`:"").join("")}</div><button class="btn share add">+ Añadir lugar</button>`;
+  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));
+  main.querySelector(".add").onclick=addLoc;}
+ else{const ss=mySecs();main.innerHTML=`<div class="pad" style="grid-template-columns:1fr"><button data-n="P"><b>${P[me()][0]}</b> · Mi secreto</button>${ss.map(n=>`<button data-n="${n}"><b>S${n}</b> · Secreto</button>`).join("")}</div><button class="btn share add">+ Añadir secreto</button>`;
+  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>secCard(b.dataset.n));
+  main.querySelector(".add").onclick=addSec;}
 }
 function back(){return `<button class="btn back">← Volver</button>`}
 function invCard(i,pick){
@@ -127,12 +129,11 @@ function invCard(i,pick){
  const ro=k=>`<div class="row"><span>${k.n}</span><span class="v">${k.v}</span></div>`;
  const body=pick?`<div class="sec">Investigación</div>${skills(p[2]).map(ro).join("")}<div class="sec">General</div>${skills(p[3]).map(ro).join("")}<div class="sec">Estado</div>${["Salud","Estabilidad","Cordura"].map((k,j)=>ro({n:k,v:p[4+j]})).join("")}`
   :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}`;
- main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div>${pick?"":`<button class="btn share sp">Ver mi secreto</button><div class="secret" hidden>${SECP[p[0]]}</div>`}</div>`
+ main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div></div>`
   +(pick?`<button class="btn share ok">Aceptar este investigador</button>`:`<button class="btn reset">Restablecer ficha</button><button class="btn reset chg">Cambiar de investigador</button>`);
  if(pick){main.querySelector(".back").onclick=list;main.querySelector(".ok").onclick=()=>{setMe(i);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()};return}
  main.querySelector(".reset").onclick=()=>{delete mem["inv_"+p[0]];try{localStorage.removeItem("inv_"+p[0])}catch(e){}invCard(i)};
- main.querySelector(".sp").onclick=e=>{const d=e.target.nextElementSibling;d.hidden=!d.hidden;e.target.textContent=d.hidden?"Ver mi secreto":"Ocultar mi secreto"};
- main.querySelector(".chg").onclick=()=>{setMe(null);scrollTo(0,0);list()};
+ main.querySelector(".chg").onclick=()=>{store.set("secs_"+story,[]);store.set("locs_"+story,[1]);setMe(null);scrollTo(0,0);list()};
  main.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
   const d=+b.dataset.d;
   if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d)}
@@ -155,11 +156,27 @@ function qrCard(q,t,x){
   if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,()=>{fallbackCopy(txt);ok()})}else{fallbackCopy(txt);ok()}};
 }
 function fallbackCopy(s){const t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove()}
+const myLocs=()=>store.get("locs_"+story)||[1];
+function addLoc(){
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">Añadir lugar</span></div><div class="bg">Escribe el número que te diga el Máster.</div><div class="row"><span class="code">L</span><input class="num" type="number" inputmode="numeric" min="1" style="flex:1;margin-left:8px;font:inherit;font-size:24px;padding:8px;background:#101214;color:var(--ink);border:1px solid var(--acc);border-radius:8px"></div><div class="bg err" style="color:#d98a7a"></div><button class="btn share okn">Añadir</button></div>`;
+ main.querySelector(".back").onclick=list;const i=main.querySelector(".num");i.focus();
+ const go=()=>{const n=parseInt(i.value,10);if(!(n>=1&&n<=locs().length)){main.querySelector(".err").textContent="Ese lugar no existe.";return}const ml=myLocs();if(!ml.includes(n)){ml.push(n);ml.sort((a,b)=>a-b);store.set("locs_"+story,ml)}locCard(n-1)};
+ main.querySelector(".okn").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
+}
+const mySecs=()=>store.get("secs_"+story)||[];
+function addSec(){
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">Añadir secreto</span></div><div class="bg">Escribe el número que te diga el Máster.</div><div class="row"><span class="code">S</span><input class="num" type="number" inputmode="numeric" min="1" style="flex:1;margin-left:8px;font:inherit;font-size:24px;padding:8px;background:#101214;color:var(--ink);border:1px solid var(--acc);border-radius:8px"></div><button class="btn share okn">Añadir</button></div>`;
+ main.querySelector(".back").onclick=list;const i=main.querySelector(".num");i.focus();
+ const go=()=>{const n=parseInt(i.value,10);if(!(n>0))return;const ss=mySecs();if(!ss.includes(n)){ss.push(n);store.set("secs_"+story,ss)}secCard(n)};
+ main.querySelector(".okn").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
+}
 function secCard(n){
+ if(n==="P"){const p=P[me()];main.innerHTML=`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">Mi secreto</span></div><div class="secret">${SECP[p[0]]}</div><button class="btn back" style="margin:0">Ocultar</button></div>`;main.querySelector(".back").onclick=list;return}
+ n=+n;
  main.innerHTML=`<div class="card"><div class="head"><span class="code">S${n}</span><span class="name">Secreto</span></div><div class="secret">${ST[story].sec[n]||"Este secreto aún no existe."}</div><button class="btn back" style="margin:0">Ocultar</button></div>`;
  main.querySelector(".back").onclick=list;
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="x"){if(confirm("¿Salir de la partida?")){setMe(null);setStory(null);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()}return}tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));list()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="x"){if(confirm("¿Salir de la partida?")){store.set("secs_"+story,[]);store.set("locs_"+story,[1]);setMe(null);setStory(null);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()}return}tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));list()});
 document.querySelector('nav button[data-t="p"]').classList.add("on");
 list();
 </script>

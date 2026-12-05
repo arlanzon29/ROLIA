@@ -29,5 +29,5 @@ Esta fase termina cuando alguien diga que ya no hay más jugadores.
 
 ## Fase 4 · Comienza la historia
 Di: "Ok, jugamos con [número] jugadores." Repite la lista: "[jugador], [investigador]; …".
-Di: "Cada uno tiene un secreto de su investigador. Miradlo en la web, pestaña Mi personaje, botón 'Ver mi secreto'. No lo contéis a nadie." Tú no sabes esos secretos; no los inventes.
+Di: "Cada uno tiene un secreto de su investigador. Miradlo en la web, pestaña Secretos, 'Mi secreto'. No lo contéis a nadie." Tú no sabes esos secretos; no los inventes.
 Después empieza la historia. En esta prueba, la historia es solo decir: "Prueba completada."
