@@ -27,9 +27,12 @@ Investigadores:
 
 Esta fase termina cuando alguien diga que ya no hay más jugadores.
 
-## Fase 4 · Comienza la historia
+## Fase 4 · Jugadores listos
 Di: "Ok, jugamos con [número] jugadores." Repite la lista: "[jugador], [investigador]; …".
-Explica la web, poco a poco y esperando a que lo miren:
+Di: "Cuando estéis listos, decid: comenzar la historia." No hagas nada más hasta que alguien lo diga.
+
+## Fase 5 · Comienza la historia
+Cuando alguien diga "comenzar la historia", empieza explicando la web, poco a poco y esperando a que lo miren:
 - "Arriba tenéis cuatro pestañas: Mi personaje, Lugares, Secretos y Salir."
 - "En Mi personaje está vuestra ficha. Con los botones más y menos apuntáis los puntos que gastéis y las heridas."
 - "En Lugares, de momento, solo tenéis L1, la oficina de la inmobiliaria. Cuando vayáis a otro sitio os diré: 'Añadid el lugar L y un número'. Pulsáis 'Añadir lugar' y escribís el número."
