@@ -57,7 +57,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Git: en la carpeta del proyecto git pide `-c safe.directory=D:/IA/rol` (el disco no guarda propietario); no se tocó la config global.
 - QR en `qr/` (PNG y SVG, comprobados): `web` → https://arlanzon29.github.io/ROLIA/ (común a todas las historias); `olvido` → guion del Máster.
 - Prueba de conexión con Claude: `historias/prueba.md` (Claude debe responder "Prueba completada.") y su QR `qr/prueba.png`. Los QR se descargan desde https://arlanzon29.github.io/ROLIA/qr/<nombre>.png
-- En la pantalla "Elige la historia" hay un botón "QR para Claude (prueba)": muestra el QR del md de prueba y un botón "Descargar QR" (baja `qr/prueba.png`).
+- QR para Claude propio de cada historia (`ST.<historia>.claude`): botón "QR para Claude (Máster)" arriba en la pantalla de escoger investigador; muestra el QR del md del Máster (olvido → `historias/olvido.md`) y "Descargar QR" (baja `qr/olvido.png`). Ya no está en la portada.
 - Pendiente: probar la escena 1 con Claude en el móvil.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
