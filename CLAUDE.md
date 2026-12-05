@@ -45,7 +45,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 
 ## Estado actual (qué hemos hecho)
 
-- Todo digital: el papel desaparece. Las cartas (investigadores, lugares, secretos) viven en una web para el móvil: `index.html` (un solo fichero, sin dependencias). Subida a GitHub: repo https://github.com/arlanzon29/ROLIA (rama main). Web: https://arlanzon29.github.io/ROLIA/ (Pages lo activa el usuario: Settings → Pages → main / root).
+- Todo digital: el papel desaparece. Las cartas (investigadores, lugares, secretos) viven en una web para el móvil: `index.html` (un solo fichero, sin dependencias). Subida a GitHub: repo https://github.com/arlanzon29/ROLIA (rama main). Web: https://arlanzon29.github.io/ROLIA/ (Pages activo y comprobado; se publica desde main / root).
 - La web admite varias historias: al abrirla se elige una (o se enlaza con `#olvido`). Investigadores y lugares genéricos (L3 a L5) son comunes; L1, L2 y los secretos son de cada historia (bloque `ST` en el script).
 - Web: pestañas Investigadores (carta con ilustración SVG, puntos de habilidad y Salud/Estabilidad/Cordura con +/-), Lugares, Secretos e Historias.
 - Secretos: cartas genéricas S1 a S8; el texto lo muestra la web. El Máster dice "[Investigador], mira el secreto S[n]". Sustituye a los cascos y a las líneas en blanco.
@@ -53,6 +53,6 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - `historias/olvido.md`: guion del Máster para probar la escena 1 (oficina de la inmobiliaria). Cada investigador usa una habilidad suya. Ya lleva la URL de la web (`https://arlanzon29.github.io/ROLIA/#olvido`). URL del guion para Claude: https://arlanzon29.github.io/ROLIA/historias/olvido.md
 - Estructura: `index.html`, `historias/olvido.md`, `personajes.md`, `CLAUDE.md`.
 - Git: en la carpeta del proyecto git pide `-c safe.directory=D:/IA/rol` (el disco no guarda propietario); no se tocó la config global.
-- Pendiente: comprobar que Pages está activo, generar QR (uno por historia para el Máster, otro para la web), probar la escena 1 con Claude en el móvil.
+- Pendiente: generar QR (uno por historia para el Máster, otro para la web), probar la escena 1 con Claude en el móvil.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
