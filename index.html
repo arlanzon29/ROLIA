@@ -10,7 +10,6 @@
 body{margin:0;min-height:100vh;background:#14161a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding:0 14px 30px}
 nav{position:sticky;top:0;z-index:5;margin:0 -14px;display:flex;background:#0e0f11;border-bottom:1px solid var(--acc)}
 nav button{flex:1 1 0;min-width:0;border:0;background:none;color:var(--dim);font:inherit;font-size:12px;padding:16px 2px;letter-spacing:0;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav button[data-t="p"]{flex-grow:1.5}
 nav button.on{color:var(--ink);background:#1d2024}
 h1{font-weight:normal;letter-spacing:.15em;text-transform:uppercase;font-size:14px;color:var(--acc);text-align:center;margin:18px 0 12px}
 .pad{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px;margin:0 auto}
@@ -40,13 +39,14 @@ h1{font-weight:normal;letter-spacing:.15em;text-transform:uppercase;font-size:14
 .secret{font-size:21px;line-height:1.45;margin:10px 0 16px}
 .reset{margin:16px auto 0;display:block;font-size:13px;color:var(--dim);background:none;border:1px solid #333}
 .hide{display:none}
+nav button[data-t="p"]{flex-grow:1.8}
 .share{display:block;margin:18px auto 0;max-width:420px;width:100%}
 .qr{background:#fff;padding:12px;border-radius:8px;max-width:300px;margin:6px auto 0}
 .qr svg{width:100%;display:block}
 </style>
 </head>
 <body>
-<nav><button data-t="p">Investigadores</button><button data-t="l">Lugares</button><button data-t="s">Secretos</button><button data-t="h">Historias</button></nav>
+<nav><button data-t="p">Mi personaje</button><button data-t="l">Lugares</button><button data-t="s">Secretos</button><button data-t="x">Salir</button></nav>
 <h1 id="ttl"></h1>
 <main id="main"></main>
 <script>
@@ -102,25 +102,34 @@ function home(){
 function skills(s){return s.split(", ").map(x=>{const m=x.match(/^(.*?) (\d+)(.*)$/);return{n:m[1]+(m[3]||""),v:+m[2]}})}
 function state(p){let s=store.get("inv_"+p[0]);if(!s){s={Salud:p[4],Estabilidad:p[5],Cordura:p[6],sk:{}};[...skills(p[2]),...skills(p[3])].forEach(k=>s.sk[k.n]=k.v);store.set("inv_"+p[0],s)}return s}
 function showTitle(t){$("#ttl").textContent=t}
+const me=()=>{const v=store.get("pj_"+story);return typeof v==="number"?v:null};
+function setMe(v){store.set("pj_"+story,v)}
 function list(){
+ $("nav").classList.toggle("hide",!story||me()===null);
  if(!story){home();return}
  showTitle(ST[story].t);
- if(tab==="p"){main.innerHTML=`<div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div><button class="btn share">QR para los demás jugadores</button>`;
-  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i));
-  main.querySelector(".share").onclick=qrCard;}
+ if(me()===null){main.innerHTML=`<div class="sub" style="text-align:center">Escoge tu investigador</div><div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div><button class="btn share">QR para los demás jugadores</button><button class="btn reset home">Cambiar de historia</button>`;
+  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i,true));
+  main.querySelector(".share").onclick=qrCard;main.querySelector(".home").onclick=()=>{setStory(null);list()};}
+ else if(tab==="p"){invCard(me(),false)}
  else if(tab==="l"){main.innerHTML=`<div class="pad">${locs().map((l,i)=>`<button data-i="${i}"><b>${l[0]}</b><br>${l[1]}</button>`).join("")}</div>`;
   main.querySelectorAll("button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));}
  else{main.innerHTML=`<div class="pad s">${[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">S${n}</button>`).join("")}</div>`;
   main.querySelectorAll("button").forEach(b=>b.onclick=()=>secCard(+b.dataset.n));}
 }
 function back(){return `<button class="btn back">← Volver</button>`}
-function invCard(i){
+function invCard(i,pick){
  const p=P[i];const s=state(p);
  const stat=k=>`<div class="row"><span>${k}</span><span class="ctl"><button data-k="${k}" data-d="-1">−</button><span class="v">${s[k]}</span><button data-k="${k}" data-d="1">+</button></span></div>`;
  const sk=(t)=>skills(t).map(k=>`<div class="row"><span>${k.n}</span><span class="ctl"><button data-s="${k.n}" data-d="-1">−</button><span class="v">${s.sk[k.n]} / ${k.v}</span><button data-s="${k.n}" data-d="1">+</button></span></div>`).join("");
- main.innerHTML=back()+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div><div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="bg">${p[7]}</div></div><button class="btn reset">Restablecer ficha</button>`;
- main.querySelector(".back").onclick=list;
+ const ro=k=>`<div class="row"><span>${k.n}</span><span class="v">${k.v}</span></div>`;
+ const body=pick?`<div class="sec">Investigación</div>${skills(p[2]).map(ro).join("")}<div class="sec">General</div>${skills(p[3]).map(ro).join("")}<div class="sec">Estado</div>${["Salud","Estabilidad","Cordura"].map((k,j)=>ro({n:k,v:p[4+j]})).join("")}`
+  :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}`;
+ main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div></div>`
+  +(pick?`<button class="btn share ok">Aceptar este investigador</button>`:`<button class="btn reset">Restablecer ficha</button><button class="btn reset chg">Cambiar de investigador</button>`);
+ if(pick){main.querySelector(".back").onclick=list;main.querySelector(".ok").onclick=()=>{setMe(i);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()};return}
  main.querySelector(".reset").onclick=()=>{delete mem["inv_"+p[0]];try{localStorage.removeItem("inv_"+p[0])}catch(e){}invCard(i)};
+ main.querySelector(".chg").onclick=()=>{setMe(null);scrollTo(0,0);list()};
  main.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
   const d=+b.dataset.d;
   if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d)}
@@ -140,7 +149,7 @@ function secCard(n){
  main.innerHTML=`<div class="card"><div class="head"><span class="code">S${n}</span><span class="name">Secreto</span></div><div class="secret">${ST[story].sec[n]||"Este secreto aún no existe."}</div><button class="btn back" style="margin:0">Ocultar</button></div>`;
  main.querySelector(".back").onclick=list;
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="h"){setStory(null);list();return}tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));list()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="x"){if(confirm("¿Salir de la partida?")){setMe(null);setStory(null);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()}return}tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));list()});
 document.querySelector('nav button[data-t="p"]').classList.add("on");
 list();
 </script>
