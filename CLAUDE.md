@@ -51,8 +51,9 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Secretos: cartas genéricas S1 a S8; el texto lo muestra la web. El Máster dice "[Investigador], mira el secreto S[n]". Sustituye a los cascos y a las líneas en blanco.
 - Investigadores con nombre fijado en la carta (ver `personajes.md`): P1 Julián Cortés, P2 Clara Montalbán, P3 Andrés Vidal, P4 Mateo Roldán, P5 Baltasar Ugarte, P6 Elvira Quirós (detective privada), P7 Inés Alarcón. Los jugadores dicen al Máster qué carta han escogido.
 - `historias/olvido.md`: guion del Máster para probar la escena 1 (oficina de la inmobiliaria). Cada investigador usa una habilidad suya. Ya lleva la URL de la web (`https://arlanzon29.github.io/ROLIA/#olvido`). URL del guion para Claude: https://arlanzon29.github.io/ROLIA/historias/olvido.md
-- Estructura: `index.html`, `historias/olvido.md`, `personajes.md`, `CLAUDE.md`.
+- Estructura: `index.html`, `qr/`, `historias/olvido.md`, `personajes.md`, `CLAUDE.md`.
 - Git: en la carpeta del proyecto git pide `-c safe.directory=D:/IA/rol` (el disco no guarda propietario); no se tocó la config global.
-- Pendiente: generar QR (uno por historia para el Máster, otro para la web), probar la escena 1 con Claude en el móvil.
+- QR en `qr/` (PNG y SVG, comprobados): `web` → https://arlanzon29.github.io/ROLIA/ (común a todas las historias); `olvido` → guion del Máster.
+- Pendiente: probar la escena 1 con Claude en el móvil.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
