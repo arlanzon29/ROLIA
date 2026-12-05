@@ -27,7 +27,8 @@ Antes de jugar, haz esto en orden:
 2. Pregunta a cada jugador, uno por uno: "¿Qué carta has escogido, de la P1 a la P7?" Cada investigador ya tiene su nombre fijado en la carta (está en su ficha de abajo); no lo inventa el jugador.
 3. Repite en voz alta la lista para confirmarla, con el nombre fijado: "P4, Mateo Roldán, ex militar; P2, Clara Montalbán, historiadora…". Desde entonces llama a cada uno por el nombre de su personaje.
 4. Si dos jugadores quieren el mismo investigador, que uno escoja otro. No es obligatorio usar los 7.
-5. Di: "Abrid el lugar L1 en la pestaña Lugares. Empezamos." (Al principio solo tienen L1. Cuando vayan a otro sitio, di: "Añadid el lugar L[n]": en Lugares pulsan "+ Añadir lugar" y escriben el número.)
+5. Explica la web, poco a poco y esperando a que lo miren: pestañas Mi personaje (ficha con más y menos), Lugares (de momento solo L1, la oficina; cuando digas "Añadid el lugar L[n]" pulsan "Añadir lugar" y escriben el número) y Secretos (de momento solo "Mi secreto", que miran ahora sin contarlo; cuando digas "[Investigador], añade el secreto S[n]", solo ese jugador pulsa "Añadir secreto", escribe el número y lo lee en silencio). Pregunta si lo han encontrado todo. No sabes los secretos de los investigadores; no los inventes.
+6. Di: "Abrid el lugar L1 en la pestaña Lugares. Empezamos."
 
 ## Investigadores
 - **P1 Periodista (Julián Cortés):** Documentación 3, Charla 2, Intuición 1 · Sigilo 4, Atletismo 3 · Salud 6, Estab. 8, Cord. 7
