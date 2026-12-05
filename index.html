@@ -7,8 +7,8 @@
 <style>
 :root{--acc:#8a7a4a;--ink:#d9d2c0;--dim:#8f9088}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#14161a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding:0 14px 80px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e0f11;border-top:1px solid var(--acc);padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;min-height:100vh;background:#14161a;color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding:0 14px 30px}
+nav{position:sticky;top:0;z-index:5;margin:0 -14px;display:flex;background:#0e0f11;border-bottom:1px solid var(--acc)}
 nav button{flex:1 1 0;min-width:0;border:0;background:none;color:var(--dim);font:inherit;font-size:12px;padding:16px 2px;letter-spacing:0;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav button[data-t="p"]{flex-grow:1.5}
 nav button.on{color:var(--ink);background:#1d2024}
@@ -40,12 +40,15 @@ h1{font-weight:normal;letter-spacing:.15em;text-transform:uppercase;font-size:14
 .secret{font-size:21px;line-height:1.45;margin:10px 0 16px}
 .reset{margin:16px auto 0;display:block;font-size:13px;color:var(--dim);background:none;border:1px solid #333}
 .hide{display:none}
+.share{display:block;margin:18px auto 0;max-width:420px;width:100%}
+.qr{background:#fff;padding:12px;border-radius:8px;max-width:300px;margin:6px auto 0}
+.qr svg{width:100%;display:block}
 </style>
 </head>
 <body>
+<nav><button data-t="p">Investigadores</button><button data-t="l">Lugares</button><button data-t="s">Secretos</button><button data-t="h">Historias</button></nav>
 <h1 id="ttl"></h1>
 <main id="main"></main>
-<nav><button data-t="p">Investigadores</button><button data-t="l">Lugares</button><button data-t="s">Secretos</button><button data-t="h">Historias</button></nav>
 <script>
 const G="#8a7a4a",D="#2a2e33",K="#d9d2c0",Y="#e0b84a";
 const bust=(extra,top="")=>`<svg viewBox="0 -8 200 135" preserveAspectRatio="xMidYMid slice"><g transform="translate(-30,-15) scale(1.3)"><circle cx="100" cy="48" r="42" fill="#181b1e" stroke="${G}" stroke-width="1"/><g stroke="${G}" stroke-width="1.5" stroke-linejoin="round"><path d="M64 90Q64 58 100 56Q136 58 136 90Z" fill="${D}"/><circle cx="100" cy="36" r="14" fill="${D}"/>${top}${extra}</g></g></svg>`;
@@ -84,7 +87,7 @@ const SEC={
 };
 const $=s=>document.querySelector(s),main=$("#main");
 const mem={};const store={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return mem[k]||null}},set:(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const ST={olvido:{t:"La casa de la calle del Olvido",own:[["L1","Oficina de la inmobiliaria",1],["L2","La casa de la calle del Olvido",1]],art:{L1:ILL.L1,L2:ILL.L2},sec:SEC}};
+const ST={olvido:{t:"La casa de la calle del Olvido",own:[["L1","Oficina de la inmobiliaria",1],["L2","La casa de la calle del Olvido",1]],art:{L1:ILL.L1,L2:ILL.L2},sec:SEC,qr:"M2 2.5h7m4 0h1m1 0h1m2 0h5m1 0h7M2 3.5h1m5 0h1m2 0h2m2 0h4m1 0h1m3 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h2m5 0h2m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h5m1 0h3m3 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m6 0h1M2 10.5h1m1 0h5m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h5M6 11.5h1m2 0h3m2 0h1m1 0h1m3 0h7m3 0h1M3 12.5h3m1 0h2m2 0h3m1 0h6m1 0h1m1 0h3M3 13.5h2m1 0h1m4 0h3m3 0h1m2 0h5m1 0h2m1 0h1M3 14.5h3m1 0h3m4 0h4m1 0h2m6 0h2M3 15.5h1m2 0h1m4 0h1m1 0h3m1 0h6m1 0h3m3 0h1M2 16.5h1m3 0h3m1 0h1m1 0h2m3 0h3m3 0h2m1 0h3M3 17.5h5m6 0h1m1 0h2m2 0h6m3 0h1M2 18.5h2m4 0h2m1 0h6m2 0h1m1 0h1m5 0h2M2 19.5h1m3 0h1m2 0h2m1 0h3m2 0h5m1 0h4m1 0h1m1 0h1M2 20.5h1m1 0h1m2 0h2m7 0h2m2 0h1m1 0h1m1 0h1m3 0h1M2 21.5h1m2 0h2m3 0h1m1 0h2m3 0h2m5 0h1m1 0h1m2 0h1M2 22.5h1m1 0h5m1 0h1m1 0h2m1 0h2m2 0h1m1 0h6m1 0h3M10 23.5h1m4 0h1m1 0h6m3 0h5M2 24.5h7m2 0h1m1 0h7m1 0h2m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m2 0h2M2 26.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h2m1 0h5m1 0h3M2 27.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m2 0h1m1 0h4M2 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h7M2 29.5h1m5 0h1m3 0h3m1 0h1m4 0h2m1 0h4m1 0h1M2 30.5h7m1 0h5m1 0h3m4 0h2m1 0h1m1 0h1"}};
 const GEN=L.filter(l=>!l[2]);
 let story=null,tab="p";
 {const f=location.hash.slice(1),s=store.get("story");story=ST[f]?f:ST[s]?s:null}
@@ -102,8 +105,9 @@ function showTitle(t){$("#ttl").textContent=t}
 function list(){
  if(!story){home();return}
  showTitle(ST[story].t);
- if(tab==="p"){main.innerHTML=`<div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div>`;
-  main.querySelectorAll("button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i));}
+ if(tab==="p"){main.innerHTML=`<div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div><button class="btn share">QR para los demás jugadores</button>`;
+  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i));
+  main.querySelector(".share").onclick=qrCard;}
  else if(tab==="l"){main.innerHTML=`<div class="pad">${locs().map((l,i)=>`<button data-i="${i}"><b>${l[0]}</b><br>${l[1]}</button>`).join("")}</div>`;
   main.querySelectorAll("button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));}
  else{main.innerHTML=`<div class="pad s">${[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}">S${n}</button>`).join("")}</div>`;
@@ -126,6 +130,10 @@ function invCard(i){
 function locCard(i){
  const l=locs()[i];
  main.innerHTML=back()+`<div class="card"><div class="head"><span class="code">${l[0]}</span><span class="name">${l[1]}</span></div><div class="art l">${art(l[0])}</div><span class="tag ${l[2]?"own":"gen"}">${l[2]?"Propia de la historia":"Genérica"}</span></div>`;
+ main.querySelector(".back").onclick=list;
+}
+function qrCard(){
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">Entrar en la historia</span></div><div class="qr"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#000" d="${ST[story].qr}"/></svg></div><div class="bg" style="text-align:center">Los demás jugadores escanean este código y entran directamente a escoger su investigador.</div></div>`;
  main.querySelector(".back").onclick=list;
 }
 function secCard(n){
