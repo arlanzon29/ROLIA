@@ -109,9 +109,9 @@ function list(){
  $("nav").classList.toggle("hide",!story||me()===null);
  if(!story){home();return}
  showTitle(ST[story].t);
- if(me()===null){main.innerHTML=`<button class="btn back claude">QR para Claude (Máster)</button><div class="sub" style="text-align:center">Escoge tu investigador</div><div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div><button class="btn share">QR para los demás jugadores</button><button class="btn reset home">Cambiar de historia</button>`;
+ if(me()===null){main.innerHTML=`<button class="btn back claude">Dirección para Claude (Máster)</button><div class="sub" style="text-align:center">Escoge tu investigador</div><div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div><button class="btn share">QR para los demás jugadores</button><button class="btn reset home">Cambiar de historia</button>`;
   main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i,true));
-  main.querySelector(".share").onclick=()=>qrCard();main.querySelector(".claude").onclick=()=>{const c=ST[story].claude;qrCard(c,"QR para Claude","Guion del Máster de esta historia. Copia la dirección y pégasela a Claude, o descarga la imagen y envíasela: lleva la dirección escrita.")};main.querySelector(".home").onclick=()=>{setStory(null);list()};}
+  main.querySelector(".share").onclick=()=>qrCard();main.querySelector(".claude").onclick=()=>{const c=ST[story].claude;qrCard(c,"Dirección para Claude","Guion del Máster de esta historia. Cópiala y pégasela a Claude.")};main.querySelector(".home").onclick=()=>{setStory(null);list()};}
  else if(tab==="p"){invCard(me(),false)}
  else if(tab==="l"){main.innerHTML=`<div class="pad">${locs().map((l,i)=>`<button data-i="${i}"><b>${l[0]}</b><br>${l[1]}</button>`).join("")}</div>`;
   main.querySelectorAll("button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));}
@@ -144,24 +144,13 @@ function locCard(i){
 }
 function qrCard(q,t,x){
  if(!q){q={n:33,d:ST[story].qr};t="Entrar en la historia";x="Los demás jugadores escanean este código y entran directamente a escoger su investigador."}
- main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">${t}</span></div><div class="qr"><svg viewBox="0 0 ${q.n} ${q.n}" shape-rendering="crispEdges"><path stroke="#000" d="${q.d}"/></svg></div><div class="bg" style="text-align:center">${x}</div>${q.url?`<div class="url">${q.url}</div><button class="btn share cp">Copiar dirección</button><button class="btn share dl">Descargar QR</button>`:""}</div>`;
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">${t}</span></div><div class="qr"${q.url?" hidden":""}><svg viewBox="0 0 ${q.n} ${q.n}" shape-rendering="crispEdges"><path stroke="#000" d="${q.d}"/></svg></div><div class="bg" style="text-align:center">${x}</div>${q.url?`<div class="url">${q.url}</div><button class="btn share cp">Copiar dirección</button>`:""}</div>`;
  main.querySelector(".back").onclick=list;
  if(!q.url)return;
  main.querySelector(".cp").onclick=e=>{const b=e.target,ok=()=>{b.textContent="Copiada"};
   if(navigator.clipboard){navigator.clipboard.writeText(q.url).then(ok,()=>{fallbackCopy(q.url);ok()})}else{fallbackCopy(q.url);ok()}};
- main.querySelector(".dl").onclick=()=>{const a=document.createElement("a");a.href=qrPng(q);a.download="claude-"+story+".png";document.body.appendChild(a);a.click();a.remove()};
 }
 function fallbackCopy(s){const t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove()}
-function qrPng(q){
- const s=16,W=q.n*s,i=q.url.indexOf("/historias/"),lines=[q.url.slice(0,i+1),q.url.slice(i+1)],H=W+150;
- const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
- g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#000";let x=0,y=0;
- for(const tk of q.d.match(/[Mmh][^Mmh]+/g)){const k=tk[0],v=tk.slice(1).trim().split(/[ ,]+/).map(Number);
-  if(k==="M"){x=v[0];y=v[1]-.5}else if(k==="m"){x+=v[0];y+=v[1]}else{g.fillRect(x*s,y*s,v[0]*s,s);x+=v[0]}}
- g.textAlign="center";g.font="bold 24px Arial,sans-serif";g.fillText("Dirección del guion para Claude:",W/2,W+20);
- g.font="26px Arial,sans-serif";lines.forEach((l,j)=>g.fillText(l,W/2,W+65+j*38));
- return c.toDataURL("image/png");
-}
 function secCard(n){
  main.innerHTML=`<div class="card"><div class="head"><span class="code">S${n}</span><span class="name">Secreto</span></div><div class="secret">${ST[story].sec[n]||"Este secreto aún no existe."}</div><button class="btn back" style="margin:0">Ocultar</button></div>`;
  main.querySelector(".back").onclick=list;
