@@ -99,3 +99,4 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
 - Regla de trabajo: el push a GitHub solo cuando el usuario lo diga (commit local sí).
 - Remote Control activado en la sesión de Claude Code para seguirla desde el móvil.
+- Fallo (6-12-2026, prueba): en L2 el Máster dio S1, que es solo de la escena 1 (L1, Intuición); la línea de la trampilla citaba S1. Corregido en `olvido.md`: S1 a S3 solo en L1 y la llave de Ferrer solo si se la dio. Sin subir (push pendiente).
