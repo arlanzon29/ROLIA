@@ -34,6 +34,7 @@ Hemeroteca de la ciudad, con una bibliotecaria mayor, discreta. **Pista A (quié
 Párroco anciano, registros polvorientos. **Pista B (cómo se destruye):** con Teología, Ocultismo o Lenguas (latín), encuentran notas de la cofradía sin explicación directa: los miembros "ataban lo que no descansa a lo que más amó en vida", sus libros se "devolvían a la ceniza" y falta una página arrancada. Dales fragmentos, nunca la receta: que deduzcan que el cuerpo y el libro están ligados y que hay que quemarlos. También, en latín: "quien duerme, alimenta". Di: "Todos, añadid el secreto S9."
 
 ## L2 · La casa de la calle del Olvido
+Al llegar, antes de describirla, di: "La carta de este lugar, L2, tiene un mapa de la casa." Nada más sobre el mapa.
 Se llega de noche, con lluvia. Descríbela por zonas cuando las pisen. Frases cortas. Todo lo investigable está en la descripción; no sugieras qué hacer.
 
 **La trampilla (clave):** solo se puede encontrar si los jugadores tienen al menos una pista de "bajo la cocina" (L1 Mecánica, L5 César o L6 Tomás). Con la pista, si examinan el suelo de la cocina, la hallan sin tirada, bajo un linóleo agrietado. Di: "Todos, añadid el secreto S7." Sin la pista, el suelo de la cocina es solo suelo: no la encuentran por mucho que busquen. Si insisten, di que la casa no les dice más y que quizá otros sepan algo.

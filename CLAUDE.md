@@ -101,3 +101,4 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Remote Control activado en la sesión de Claude Code para seguirla desde el móvil.
 - Fallo (6-12-2026, prueba): en L2 el Máster dio S1, que es solo de la escena 1 (L1, Intuición); la línea de la trampilla citaba S1. Corregido en `olvido.md`: S1 a S3 solo en L1 y la llave de Ferrer solo si se la dio. Sin subir (push pendiente).
 - Regla de reparto de secretos (S1 a S3 solo en L1) añadida también a `pozo.md`; repasados todos los secretos de las dos historias: cada uno se da en un solo sitio. Sin subir (push pendiente).
+- Regla (6-12-2026): al llegar a L2 el Máster dice que la carta del lugar tiene un mapa de la casa (`olvido.md`). Commit local, sin subir. En `pozo.md` no se ha puesto (no lo pidió).
