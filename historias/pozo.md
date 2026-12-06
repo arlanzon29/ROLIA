@@ -133,7 +133,7 @@ Se llega de noche. Edificio de ladrillo con claraboyas rotas; la puerta lateral 
 
 **Sustos** (uno por zona, sin ataque directo antes de bajar): una cortina que se mueve sin aire, un canto sin palabras que se corta de golpe, gotas que caen de un techo seco. Cada uno cuesta 1 punto de Estabilidad, salvo que superen una tirada de Voluntad o Intuición, dificultad 4.
 
-**Ruidos:** en cualquier zona, tarde o temprano, oyen agua que corre. Suena de abajo, pero nunca digas de dónde. Di: "Todos, añadid el secreto S6."
+**Ruidos:** en cualquier zona, tarde o temprano, oyen agua que corre. Primero narra el ruido en voz alta ("De pronto oís agua que corre, muy por debajo"), sin decir de dónde. Solo después, en ese mismo momento, di: "Todos, añadid el secreto S6." Nunca des S6 sin haber narrado antes el ruido.
 
 **Secretos:** Ocultismo, Teología o Intuición ante un susto grave → "[Investigador], añade el secreto S4."
 

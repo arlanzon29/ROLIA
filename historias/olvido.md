@@ -47,7 +47,7 @@ Se llega de noche, con lluvia. Descríbela por zonas cuando las pisen. Frases co
 
 **Sustos** (uno por zona, sin ataque directo antes de abrir): objetos que se mueven, susurros, frío repentino. Cada uno cuesta 1 punto de Estabilidad, salvo que superen una tirada de Voluntad o Intuición, dificultad 4.
 
-**Ruidos:** en cualquier zona, tarde o temprano, oyen pasos y arañazos. Suenan de abajo, pero nunca digas de qué sala. Di: "Todos, añadid el secreto S6."
+**Ruidos:** en cualquier zona, tarde o temprano, oyen pasos y arañazos. Primero narra el ruido en voz alta ("De pronto oís pasos lentos y arañazos, de más abajo"), sin decir de qué sala. Solo después, en ese mismo momento, di: "Todos, añadid el secreto S6." Nunca des S6 sin haber narrado antes el ruido.
 
 **Secretos:** Ocultismo, Teología o Intuición ante un susto grave → "[Investigador], añade el secreto S4."
 
