@@ -93,7 +93,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Prueba en Claude Code (6-12-2026, el usuario jugó de Daniel/P1 con Claude de Máster en este chat): fases 2 a 5 y escena 1 funcionaron. Lo que salió: (1) el Máster no debe sugerir qué hacer ni ofrecer gastar puntos; (2) la secretaria debe describirse al principio; (3) el hospital no existía como lugar, se añadió como L6; (4) al aceptar el caso aparece L2 y, con tutorial, se explica cómo añadirlo; (5) el botón Salir usa `confirm()` y no funciona en el panel del navegador (en el móvil sin comprobar); (6) probar la web sin servidor da fallos falsos.
 - Escritos en `olvido.md`: L1 (escena 1), L2 (casa con trampilla, sustos, clímax), L3 biblioteca, L4 parroquia, L5 bar La Parada (dueño César), L6 hospital (Tomás Ibáñez). Barrera de conocimiento (pistas A y B), secretos S1 a S11, información siempre indirecta.
 - Sin probar: la ruta completa L1 a clímax, los secretos S6 a S11 y las reglas del clímax (rondas, tiradas, pérdidas), que son improvisadas.
-- Historia 2 (`historias/pozo.md` y `index.html`): commit local, sin push. Hasta que se suba, en GitHub Pages no aparece y su "Copiar guion" no funciona.
+- Historia 2 (`historias/pozo.md` y `index.html`): subida a GitHub el 6-12-2026 por orden del usuario.
 - Pendiente: jugar la ruta completa, revisar la dificultad de las deducciones, comprobar Salir en el móvil, texto/ilustración de L3 a L6 en la web (sin mapa ni arte propio), y la ilustración de la casa.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
