@@ -31,6 +31,20 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - L3: la biblioteca (genérica)
 - L4: la parroquia (genérica)
 - L5: el bar del barrio, donde hablan los vecinos (genérica)
+- L6: el hospital (genérica, añadida el 6-12-2026 tras una prueba en Claude Code: Charla mencionaba el hospital y no existía como lugar). Está en `index.html` (L6, con ilustración) y en `olvido.md` (contenido).
+- Al aceptar el caso en la escena 1 aparece L2 (la casa): el Máster dice "Añadid el lugar L2" y, si hicieron el tutorial, explica cómo (Lugares, Añadir lugar, número). Anotado en `olvido.md`.
+- Pruebas de la web en local: `.claude/launch.json` (configuración `web`) arranca un servidor Node en http://localhost:8080. Abrir `index.html` sin servidor (como `data:`) da fallos falsos, por ejemplo no deja entrar al juego tras escoger investigador.
+- Regla (prueba del 6-12-2026): el Máster no sugiere acciones ni da pistas de qué hacer; lo investigable está en la descripción de la escena (p. ej. la secretaria se describe al inicio) y los jugadores deciden. Anotado en `olvido.md`.
+- Regla (6-12-2026): el Máster no ofrece gastar puntos de investigación; solo los da si se piden. Excepción: con tutorial activado, la primera pista lo recuerda una vez. Anotado en `olvido.md`.
+- Tutorial (6-12-2026, prueba en Claude Code): al explicar la ficha, el Máster indica que los puntos de investigación se gastan para obtener pistas adicionales (se piden, 1 punto por detalle extra). Anotado en `olvido.md` (fase 5).
+- L2 planificada y escrita en `olvido.md` (6-12-2026): la clave es una trampilla en el suelo de la cocina que da a un sótano oscuro con el espíritu de Varela. Solo se encuentra con una pista externa ("bajo la cocina"): L1 plano (Mecánica), L5 César, dueño del bar La Parada, o L6 Tomás Ibáñez. Ferrer nunca la menciona. Luz y fuego: lámpara de aceite del salón. Clímax: 3 rondas, quemar cuerpo y libro. Secretos S4 y S5 añadidos a la web (`SEC`). L5 también tiene ya contenido.
+- Mapa de L2 en la web (6-12-2026): debajo de la ilustración, un plano con planta baja (recibidor, salón, cocina) y planta alta (escalera, dormitorio infantil). El sótano no sale a propósito (hay que encontrar la trampilla). Es `MAP_L2` y `ST.olvido.map` en `index.html`. La ilustración de la casa sigue sin gustar y está aparcada.
+- L2, recibidor: ticket del bar del barrio con la nota "pregunta a César", que une L2 con L5 (el Máster manda añadir L5). Anotado en `olvido.md`.
+- En esta historia el bar (L5) se llama "La Parada"; la carta de la web sigue siendo genérica ("El bar del barrio"). Anotado en `olvido.md`.
+- Barrera de conocimiento (6-12-2026): para vencer a Varela hacen falta dos pistas: A (L3 biblioteca: quién es) y B (L4 parroquia: cómo se destruye, con fuego). Sin ambas: la primera bajada es huida con pérdida de Cordura; la segunda mata o enloquece. L3 y L4 ya tienen contenido en `olvido.md`.
+- Secretos como registro de pistas (6-12-2026, a probar): S6 ruidos de abajo (no dice qué sala), S7 trampilla, S8 pista A (L3), S9 pista B (L4), S10 bar, S11 Tomás; los clave se mezclan con los de ambiente y están redactados en clave para no revelar su importancia. Textos en `SEC` de `index.html`; reglas en `olvido.md`. Los clave se dan a todos.
+- Regla (6-12-2026): la información nunca es directa. Pistas y secretos van en fragmentos e impresiones; el jugador deduce. S7, S8 y S9 reescritos más velados, y L3/L4 en `olvido.md` también.
+- Regla: el guion del Máster solo puede mencionar lugares que existan como carta; `olvido.md` tiene ahora la sección "Lugares disponibles".
 
 ## Historia inicial: La casa de la calle del Olvido
 
@@ -62,7 +76,12 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - QR en `qr/` (PNG y SVG): `web` → https://arlanzon29.github.io/ROLIA/ (sirve para los jugadores). `olvido` y `prueba` apuntan a md para Claude, pero ya no se usan: Claude no lee QR.
 - `historias/prueba.md`: primera prueba de conexión (Claude responde "Prueba completada."); ya no se usa.
 - Guion para Claude propio de cada historia (`ST.<historia>.claude.url` = md que se copia). Sin QR: Claude no sabe leer QR.
-- Pendiente: probar la escena 1 con Claude en el móvil y recoger qué falló, qué fue confuso y qué sobró. Después: siguientes escenas (L2 la casa, L3 a L5).
+- Pruebas (6-12-2026): el usuario ha hecho pruebas y funciona bien (no detalló qué fases ni qué falló).
+- Prueba en Claude Code (6-12-2026, el usuario jugó de Daniel/P1 con Claude de Máster en este chat): fases 2 a 5 y escena 1 funcionaron. Lo que salió: (1) el Máster no debe sugerir qué hacer ni ofrecer gastar puntos; (2) la secretaria debe describirse al principio; (3) el hospital no existía como lugar, se añadió como L6; (4) al aceptar el caso aparece L2 y, con tutorial, se explica cómo añadirlo; (5) el botón Salir usa `confirm()` y no funciona en el panel del navegador (en el móvil sin comprobar); (6) probar la web sin servidor da fallos falsos.
+- Escritos en `olvido.md`: L1 (escena 1), L2 (casa con trampilla, sustos, clímax), L3 biblioteca, L4 parroquia, L5 bar La Parada (dueño César), L6 hospital (Tomás Ibáñez). Barrera de conocimiento (pistas A y B), secretos S1 a S11, información siempre indirecta.
+- Sin probar: la ruta completa L1 a clímax, los secretos S6 a S11 y las reglas del clímax (rondas, tiradas, pérdidas), que son improvisadas.
+- Cambios de hoy sin commit ni push: `index.html` (L6, mapa de L2, S4 a S11), `historias/olvido.md`, `CLAUDE.md`, `.claude/launch.json`.
+- Pendiente: jugar la ruta completa, revisar la dificultad de las deducciones, comprobar Salir en el móvil, texto/ilustración de L3 a L6 en la web (sin mapa ni arte propio), y la ilustración de la casa.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
 - Regla de trabajo: el push a GitHub solo cuando el usuario lo diga (commit local sí).
