@@ -60,6 +60,16 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Clímax: el espíritu ataca. Hay que destruir su cuerpo (quemarlo) y su libro de rituales.
 - Final: la casa queda en paz, pero la cofradía sigue activa (gancho para la siguiente historia).
 
+## Historia 2: Los durmientes de la calle del Pozo (6-12-2026)
+
+- Pedida por el usuario: "otra historia, basándote en la que tenemos", añadida a la lista de historias. Sin añadir personajes (se usan los mismos P1 a P7).
+- Guion en `historias/pozo.md`, con la misma estructura que `olvido.md` (fases 1 a 5, reglas, barrera de conocimiento, secretos S1 a S11). En la web es `ST.pozo` (enlace `#pozo`, QR propio).
+- Gancho: en la pensión La Aurora (L1), doña Amparo Sanz tiene tres huéspedes dormidos que no despiertan (están en L6). Los mantiene así la cofradía de los Veladores (la misma cruz invertida de ocho rayos y "Quien duerme, alimenta"), dirigida por el señor Arce, el huésped más antiguo.
+- L2: los baños cerrados de la calle del Pozo (vestíbulo, cabinas, sala de la piscina, calderas; plano en la web sin el aljibe). La clave es el desagüe de la piscina, que solo se encuentra con una pista externa (L1 Mecánica, L5 Fermín en el bar La Bodeguilla, L6 la enfermera). Abajo, un aljibe de agua negra con cuatro velas con nombre: los tres durmientes y un investigador.
+- Barrera: pista A (L3: no mirar el agua) y pista B (L4: apagar cada vela diciendo su nombre; en silencio, el durmiente muere).
+- La web lee el guion de esta historia con ruta relativa (`historias/pozo.md`), así funciona también en local. La tarjeta del guion ya no dibuja un QR oculto.
+- Sin probar con Claude de Máster.
+
 ## Estado actual (qué hemos hecho)
 
 - Todo digital: el papel desaparece. Las cartas (investigadores, lugares, secretos) viven en una web para el móvil: `index.html` (un solo fichero, sin dependencias). Subida a GitHub: repo https://github.com/arlanzon29/ROLIA (rama main). Web: https://arlanzon29.github.io/ROLIA/ (Pages activo y comprobado; se publica desde main / root).
@@ -74,7 +84,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Claude abre la URL pero solo recibe un resumen y no obedece instrucciones que vienen de una página. Por eso se pega el TEXTO del guion: botón "Guion para Claude (Máster)" (pantalla de escoger investigador) → "Copiar guion" (copia "Haz de Máster de rol siguiendo exactamente este guion:" + el md).
 - Para jugar: en la web, "Guion para Claude (Máster)" → "Copiar guion"; se pega en un chat escrito nuevo de Claude; Claude responde solo "Listo. Pasa al modo de voz y dime: empezamos."; se pasa a voz (en modo voz no se puede pegar texto).
 - `historias/olvido.md`: guion del Máster por fases: 1) al pegarlo, "Listo. Pasa al modo de voz y dime: empezamos."; 2) por voz, explica qué hacer (QR para los demás, escoger investigador, "Mi nombre es… y cojo P…"); 3) reparto: "De acuerdo, [jugador], eres [investigador]" hasta que digan que no hay más; 4) "Ok, jugamos con N jugadores", lista, y espera a "comenzar tutorial" o "empezar sin tutorial" (el tutorial es opcional); 5) tutorial de la web (pestañas; Lugares solo L1; Secretos solo "Mi secreto"; cómo añadir); 6) escena 1 en L1: Ferrer explica el problema de la casa, pistas por habilidad, secretos S1-S3 que se mandan añadir, cierre y preguntas de qué falló. La fase 1-4 se probó en el móvil (5-12-2026) y funciona; la escena 1 está sin probar. Se borró `olvido-guion.md` (su contenido está ahora en `olvido.md`).
-- Estructura: `index.html`, `qr/`, `historias/olvido.md` (guion), `historias/prueba.md`, `personajes.md`, `CLAUDE.md`.
+- Estructura: `index.html`, `qr/`, `historias/olvido.md` y `historias/pozo.md` (guiones), `historias/prueba.md`, `personajes.md`, `CLAUDE.md`.
 - Git: en la carpeta del proyecto git pide `-c safe.directory=D:/IA/rol` (el disco no guarda propietario); no se tocó la config global.
 - QR en `qr/` (PNG y SVG): `web` → https://arlanzon29.github.io/ROLIA/ (sirve para los jugadores). `olvido` y `prueba` apuntan a md para Claude, pero ya no se usan: Claude no lee QR.
 - `historias/prueba.md`: primera prueba de conexión (Claude responde "Prueba completada."); ya no se usa.
@@ -83,7 +93,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
 - Prueba en Claude Code (6-12-2026, el usuario jugó de Daniel/P1 con Claude de Máster en este chat): fases 2 a 5 y escena 1 funcionaron. Lo que salió: (1) el Máster no debe sugerir qué hacer ni ofrecer gastar puntos; (2) la secretaria debe describirse al principio; (3) el hospital no existía como lugar, se añadió como L6; (4) al aceptar el caso aparece L2 y, con tutorial, se explica cómo añadirlo; (5) el botón Salir usa `confirm()` y no funciona en el panel del navegador (en el móvil sin comprobar); (6) probar la web sin servidor da fallos falsos.
 - Escritos en `olvido.md`: L1 (escena 1), L2 (casa con trampilla, sustos, clímax), L3 biblioteca, L4 parroquia, L5 bar La Parada (dueño César), L6 hospital (Tomás Ibáñez). Barrera de conocimiento (pistas A y B), secretos S1 a S11, información siempre indirecta.
 - Sin probar: la ruta completa L1 a clímax, los secretos S6 a S11 y las reglas del clímax (rondas, tiradas, pérdidas), que son improvisadas.
-- Cambios de hoy sin commit ni push: `index.html` (L6, mapa de L2, S4 a S11), `historias/olvido.md`, `CLAUDE.md`, `.claude/launch.json`.
+- Historia 2 (`historias/pozo.md` y `index.html`): commit local, sin push. Hasta que se suba, en GitHub Pages no aparece y su "Copiar guion" no funciona.
 - Pendiente: jugar la ruta completa, revisar la dificultad de las deducciones, comprobar Salir en el móvil, texto/ilustración de L3 a L6 en la web (sin mapa ni arte propio), y la ilustración de la casa.
 - Ilustraciones: son siluetas SVG simples; el usuario no quedó satisfecho y están aparcadas.
 - Regla de trabajo: documentar siempre en este fichero lo que vamos haciendo.
