@@ -83,6 +83,8 @@ const P=[
 ["P7","Monja","Teología 3, Psicología 2, Lenguas 1 (latín)","Primeros auxilios 3, Voluntad 4",5,10,9,"Su fe se ha puesto a prueba más veces de las que admite."]];
 const L=[["L1","Oficina de la inmobiliaria",1],["L2","La casa de la calle del Olvido",1],["L3","La biblioteca",0],["L4","La parroquia",0],["L5","El bar del barrio",0],["L6","El hospital",0]];
 
+// Ilustraciones renderizadas en Blender (las demás siguen siendo SVG en ILL)
+const IMG={P3:"ilustraciones/P3_andres.jpg"};
 const SECP={"P1":"Hace años publicó una noticia falsa que arruinó a un inocente. Nadie sabe que la inventó él.","P2":"En los papeles de su abuelo encontró un cuaderno en una lengua que nadie conoce. Desde entonces, a veces sueña en esa lengua.","P3":"Firmó el certificado de defunción de un paciente al que, días después, vio caminar por la calle.","P4":"En la guerra, su unidad entró en una cueva. Solo salió él, y no recuerda cómo.","P5":"Vendió un libro que le pidieron no vender nunca. El comprador murió esa semana y el libro volvió solo a su tienda.","P6":"Sigue buscando a su hermano, desaparecido hace diez años. La última pista era un símbolo pintado en una puerta.","P7":"Entró en el convento huyendo de algo que la seguía por las noches. Allí dentro nunca la ha encontrado. Todavía."};
 const NOM={"P1":"Julián Cortés","P2":"Clara Montalbán","P3":"Andrés Vidal","P4":"Mateo Roldán","P5":"Baltasar Ugarte","P6":"Elvira Quirós","P7":"Inés Alarcón"};
 const SEC={
@@ -158,7 +160,7 @@ function invCard(i,pick,draft,solo){
  const ro=k=>`<div class="row"><span>${k.n}</span><span class="v">${k.v}</span></div>`;
  const body=pick?`<div class="sec">Investigación</div>${rep()}<div class="sec">General</div>${skills(p[3]).map(ro).join("")}<div class="sec">Estado</div>${["Salud","Estabilidad","Cordura"].map((k,j)=>ro({n:k,v:p[4+j]})).join("")}`
   :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="sec">Dado</div><div class="row"><span id="die" style="font-size:44px;color:var(--acc);min-width:60px;text-align:center">${lastDie||"?"}</span><button class="btn roll" style="padding:12px 20px">Tirar dado</button></div>`;
- main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div></div>`
+ main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${IMG[p[0]]?`<img src="${IMG[p[0]]}" alt="${NOM[p[0]]}">`:ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div></div>`
   +(pick?(left>0?`<div class="sub" style="text-align:center">Reparte todos los puntos para poder aceptar.</div>`:`<button class="btn share ok">Aceptar este investigador</button>`):`<button class="btn reset">Restablecer ficha</button><button class="btn reset chg">Cambiar de investigador</button>`);
  if(pick){main.querySelector(".back").onclick=list;
   main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const d=+b.dataset.d,n=b.dataset.r;if(d<0&&draft[n]>0||d>0&&left>0){draft[n]+=d;const y=scrollY;invCard(i,true,draft,solo);scrollTo(0,y)}});
