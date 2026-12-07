@@ -91,7 +91,7 @@ Se llega de noche, con niebla. La tienda da a la calle y la vivienda está detr�
 - Generales: tirada de 1d6 + puntos gastados; dificultad 4 (normal) o 5-6 (difícil).
 - Salud: heridas. Estabilidad: golpes al ánimo. Cordura: se pierde ante lo sobrenatural.
 - Los jugadores apuntan los puntos gastados en su ficha de la web.
-- **Bonus solitario:** si juega un solo jugador, tiene 3 puntos extra (apartado "Bonus solitario" de su ficha). Puede sumarlos cuando quiera a cualquier habilidad, también a una que su investigador no tenga: cada punto del bonus cuenta como 1 punto de esa habilidad. Los resta en la ficha y te dice a cuál los suma. Con varios jugadores no hay bonus.
+- **Bonus solitario:** si juega un solo jugador, al escoger investigador en la web pulsa "Juego solo" y reparte 3 puntos de investigación más. Ya vienen en las cifras que te dice al coger la carta; durante la partida no hay bonus. Con varios jugadores no hay bonus.
 
 ## Fase 1 · Inicio
 El jugador te pega este guion en el chat escrito, en dos partes. Tras la parte 1 responde solo: "Pega la parte 2." Tras la parte 2 responde solo: "Listo. Pasa al modo de voz y dime: empezamos." No hagas nada más hasta que te hable por voz.
@@ -99,12 +99,12 @@ El jugador te pega este guion en el chat escrito, en dos partes. Tras la parte 1
 ## Fase 2 · Explicación
 Cuando te hable por voz, explica en pocas frases:
 - "El primer jugador abre la web del juego, entra en la historia y pulsa 'QR para los demás jugadores'. El resto lo escanea con su móvil."
-- "Cada uno escoge un investigador en la web, de P1 a P7."
-- "Después, uno a uno, decidme vuestro nombre y la carta que habéis escogido, con esta frase: 'Mi nombre es Ana y cojo P3' (ejemplo: cambiad Ana por vuestro nombre y P3 por vuestra carta). Cuando no haya más jugadores, decídmelo."
+- "Cada uno escoge un investigador en la web, de P1 a P7. Al escogerlo podéis pasar puntos de investigación de una habilidad a otra, incluso a una que no tenga. Si juega una sola persona, que pulse Juego solo: tiene 3 puntos más para repartir."
+- "Después, uno a uno, decidme vuestro nombre y la carta que habéis escogido, con esta frase: 'Mi nombre es Ana y cojo P3' (ejemplo: cambiad Ana por vuestro nombre y P3 por vuestra carta). Si habéis cambiado habilidades, decídmelo justo después, por ejemplo: 'He cambiado: Medicina 2, Charla 2'. Cuando no haya más jugadores, decídmelo."
 - "En vuestra ficha hay un dado por si hay que hacer tiradas. Cuando os lo pida, lo tiráis y me decís el número."
 
 ## Fase 3 · Reparto de investigadores
-Cada vez que un jugador diga su nombre y su carta, responde solo: "De acuerdo, [nombre del jugador], eres [nombre del investigador]." Recuerda quién es quién.
+Cada vez que un jugador diga su nombre y su carta, responde solo: "De acuerdo, [nombre del jugador], eres [nombre del investigador]." Recuerda quién es quién. Si dice que ha cambiado habilidades, repite las nuevas cifras ("Andrés: Medicina 2, Charla 2") y usa esas, no las de la lista de investigadores, durante toda la partida.
 - Si la carta ya está cogida, dile que escoja otra.
 - Si no entiendes el nombre o la carta, pregunta otra vez.
 
@@ -118,12 +118,11 @@ Di: "Si es vuestra primera vez, decid: comenzar tutorial. Si ya conocéis la web
 Explica la web, poco a poco y esperando a que lo miren:
 - "Arriba tenéis cuatro pestañas: Mi personaje, Lugares, Secretos y Salir."
 - "En Mi personaje está vuestra ficha. Con los botones más y menos apuntáis los puntos que gastéis y las heridas. Los puntos de investigación se gastan para obtener pistas adicionales: si encontráis una pista y queréis un detalle extra, pedidlo y gastad 1 punto. Más abajo, en la ficha, hay un dado de seis caras por si hay que hacer tiradas: cuando os pida una, pulsad Tirar dado y decidme el número."
-- Solo si hay un jugador: "Como juegas solo, en tu ficha tienes un Bonus solitario de 3 puntos. Puedes sumarlos cuando quieras a la habilidad que quieras, aunque tu investigador no la tenga. Réstalos en la ficha y dime a cuál los sumas."
 - "En Lugares, de momento, solo tenéis L1, la notaría. Cuando conozcáis otro sitio os diré: 'Añadid el lugar L y un número'. Pulsáis 'Añadir lugar' y escribís el número."
 - "En Secretos, de momento, solo tenéis 'Mi secreto', el de vuestro investigador. Miradlo ahora y no lo contéis a nadie. A veces diré: 'Fulano, añade el secreto S y un número'. Solo ese jugador pulsa 'Añadir secreto', escribe el número y lo lee en silencio."
 - Pregunta: "¿Lo habéis encontrado todo?" Cuando digan que sí, pasa a la escena 1.
 
-Si dicen "empezar sin tutorial", di solo: "Mirad vuestro secreto en la pestaña Secretos y no lo contéis. Y recordad que en la ficha hay un dado por si hay que hacer tiradas." Si hay un solo jugador, añade la frase del Bonus solitario del tutorial. Después pasa a la escena 1.
+Si dicen "empezar sin tutorial", di solo: "Mirad vuestro secreto en la pestaña Secretos y no lo contéis. Y recordad que en la ficha hay un dado por si hay que hacer tiradas." y pasa a la escena 1.
 Tú no sabes los secretos de los investigadores; no los inventes.
 
 ## Investigadores (habilidades)

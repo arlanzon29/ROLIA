@@ -122,7 +122,12 @@ function home(){
  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>{setStory(b.dataset.k);list()});
 }
 function skills(s){return s.split(", ").map(x=>{const m=x.match(/^(.*?) (\d+)(.*)$/);return{n:m[1]+(m[3]||""),v:+m[2]}})}
-function state(p){let s=store.get("inv_"+p[0]);if(!s){s={Salud:p[4],Estabilidad:p[5],Cordura:p[6],sk:{}};[...skills(p[2]),...skills(p[3])].forEach(k=>s.sk[k.n]=k.v);store.set("inv_"+p[0],s)}if(s.Bonus===undefined)s.Bonus=3;return s}
+const INV=["Antigüedades","Charla","Documentación","Intuición","Lenguas","Mecánica","Medicina","Ocultismo","Psicología","Teología"];
+// Habilidades de investigación para repartir: las de la carta y, a 0, las que no tiene.
+function invPool(p){const b=skills(p[2]);return[...b,...INV.filter(n=>!b.some(k=>k.n.split(" ")[0]===n)).map(n=>({n,v:0}))]}
+function freshState(p,inv){const s={Salud:p[4],Estabilidad:p[5],Cordura:p[6],sk:{},mx:{}};[...skills(p[2]),...skills(p[3])].forEach(k=>{const v=inv&&k.n in inv?inv[k.n]:k.v;s.sk[k.n]=v;s.mx[k.n]=v});
+ if(inv)Object.keys(inv).forEach(n=>{if(!(n in s.mx)&&inv[n]>0){s.sk[n]=inv[n];s.mx[n]=inv[n]}});return s}
+function state(p){let s=store.get("inv_"+p[0]);if(!s){s=freshState(p);store.set("inv_"+p[0],s)}if(!s.mx){s.mx={};[...skills(p[2]),...skills(p[3])].forEach(k=>s.mx[k.n]=k.v)}return s}
 function showTitle(t){$("#ttl").textContent=t}
 const me=()=>{const v=store.get("pj_"+story);return typeof v==="number"?v:null};
 function setMe(v){store.set("pj_"+story,v)}
@@ -142,23 +147,29 @@ function list(){
   main.querySelector(".add").onclick=addSec;}
 }
 function back(){return `<button class="btn back">← Volver</button>`}
-function invCard(i,pick){
+function invCard(i,pick,draft,solo){
  const p=P[i];const s=state(p);
+ const base=invPool(p);if(pick&&!draft)draft=Object.fromEntries(base.map(k=>[k.n,k.v]));
+ const left=pick?base.reduce((a,k)=>a+k.v,0)+(solo?3:0)-Object.values(draft).reduce((a,v)=>a+v,0):0;
+ const rep=()=>`<div class="bg">Puedes pasar puntos de una habilidad de investigación a otra, también a una que no tenga (las que están a 0). Si cambias algo, díselo al Máster al coger la carta.</div><button class="btn reset solo" style="width:100%;margin:6px 0">${solo?"✓ Juego solo: +3 puntos (pulsa para quitarlos)":"Juego solo: +3 puntos para repartir"}</button>${base.map(k=>`<div class="row"><span>${k.n}</span><span class="ctl"><button data-r="${k.n}" data-d="-1">−</button><span class="v">${draft[k.n]}</span><button data-r="${k.n}" data-d="1">+</button></span></div>`).join("")}<div class="row"><span>Puntos por repartir</span><span class="v">${left}</span></div>`;
  const stat=k=>`<div class="row"><span>${k}</span><span class="ctl"><button data-k="${k}" data-d="-1">−</button><span class="v">${s[k]}</span><button data-k="${k}" data-d="1">+</button></span></div>`;
- const sk=(t)=>skills(t).map(k=>`<div class="row"><span>${k.n}</span><span class="ctl"><button data-s="${k.n}" data-d="-1">−</button><span class="v">${s.sk[k.n]} / ${k.v}</span><button data-s="${k.n}" data-d="1">+</button></span></div>`).join("");
+ const sk=(t)=>(t===p[2]?invPool(p).filter(k=>k.v>0||s.mx[k.n]>0):skills(t)).map(k=>`<div class="row"><span>${k.n}</span><span class="ctl"><button data-s="${k.n}" data-d="-1">−</button><span class="v">${s.sk[k.n]} / ${s.mx[k.n]}</span><button data-s="${k.n}" data-d="1">+</button></span></div>`).join("");
  const ro=k=>`<div class="row"><span>${k.n}</span><span class="v">${k.v}</span></div>`;
- const body=pick?`<div class="sec">Investigación</div>${skills(p[2]).map(ro).join("")}<div class="sec">General</div>${skills(p[3]).map(ro).join("")}<div class="sec">Estado</div>${["Salud","Estabilidad","Cordura"].map((k,j)=>ro({n:k,v:p[4+j]})).join("")}`
-  :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="sec">Bonus solitario</div><div class="bg">Solo si juegas solo: 3 puntos que puedes sumar cuando quieras a cualquier habilidad. Resta aquí cada punto que uses y díselo al Máster.</div>${stat("Bonus").replace(">Bonus<",">Puntos<")}<div class="sec">Dado</div><div class="row"><span id="die" style="font-size:44px;color:var(--acc);min-width:60px;text-align:center">${lastDie||"?"}</span><button class="btn roll" style="padding:12px 20px">Tirar dado</button></div>`;
+ const body=pick?`<div class="sec">Investigación</div>${rep()}<div class="sec">General</div>${skills(p[3]).map(ro).join("")}<div class="sec">Estado</div>${["Salud","Estabilidad","Cordura"].map((k,j)=>ro({n:k,v:p[4+j]})).join("")}`
+  :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="sec">Dado</div><div class="row"><span id="die" style="font-size:44px;color:var(--acc);min-width:60px;text-align:center">${lastDie||"?"}</span><button class="btn roll" style="padding:12px 20px">Tirar dado</button></div>`;
  main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div></div>`
-  +(pick?`<button class="btn share ok">Aceptar este investigador</button>`:`<button class="btn reset">Restablecer ficha</button><button class="btn reset chg">Cambiar de investigador</button>`);
- if(pick){main.querySelector(".back").onclick=list;main.querySelector(".ok").onclick=()=>{setMe(i);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()};return}
+  +(pick?(left>0?`<div class="sub" style="text-align:center">Reparte todos los puntos para poder aceptar.</div>`:`<button class="btn share ok">Aceptar este investigador</button>`):`<button class="btn reset">Restablecer ficha</button><button class="btn reset chg">Cambiar de investigador</button>`);
+ if(pick){main.querySelector(".back").onclick=list;
+  main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const d=+b.dataset.d,n=b.dataset.r;if(d<0&&draft[n]>0||d>0&&left>0){draft[n]+=d;const y=scrollY;invCard(i,true,draft,solo);scrollTo(0,y)}});
+  main.querySelector(".solo").onclick=()=>{const y=scrollY;invCard(i,true,solo?null:draft,!solo);scrollTo(0,y)};
+  const ok=main.querySelector(".ok");if(ok)ok.onclick=()=>{store.set("inv_"+p[0],freshState(p,draft));setMe(i);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()};return}
  main.querySelector(".roll").onclick=roll;
- main.querySelector(".reset").onclick=()=>{delete mem["inv_"+p[0]];try{localStorage.removeItem("inv_"+p[0])}catch(e){}invCard(i)};
+ main.querySelector(".reset").onclick=()=>{store.set("inv_"+p[0],freshState(p,s.mx));invCard(i)};
  main.querySelector(".chg").onclick=()=>{store.set("secs_"+story,[]);store.set("locs_"+story,[1]);setMe(null);scrollTo(0,0);list()};
  main.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
   const d=+b.dataset.d;
-  if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d);if(b.dataset.k==="Bonus")s.Bonus=Math.min(3,s.Bonus)}
-  else{const mx=[...skills(p[2]),...skills(p[3])].find(k=>k.n===b.dataset.s).v;s.sk[b.dataset.s]=Math.min(mx,Math.max(0,s.sk[b.dataset.s]+d))}
+  if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d);}
+  else{const mx=s.mx[b.dataset.s];s.sk[b.dataset.s]=Math.min(mx,Math.max(0,s.sk[b.dataset.s]+d))}
   store.set("inv_"+p[0],s);invCard(i)});
 }
 function locCard(i){

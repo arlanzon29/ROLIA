@@ -127,3 +127,7 @@ El Máster dice a los jugadores que empiecen en la localización L1 (se coloca e
   - César atlético, no robusto. El cajón de Ferrer no está cerrado. La carpeta del sello (expediente en Ánimas) se la pueden llevar para enseñar el símbolo en L5.
   - Sin cambiar, a petición del usuario: quemar cuerpo y libro son dos tiradas; las cerillas solas no alumbran.
   - Probado en local (bonus, secretos, partes de 9.909/14.360 y 10.232/16.552 caracteres); sin probar en Android.
+- Reparto de habilidades al escoger (7-12-2026, petición del usuario: P3 tenía poca Charla y Medicina no da pistas clave). En la pantalla de escoger investigador se pueden pasar puntos de investigación de una habilidad a otra, también a una que no tenga (salen todas, las que no tiene a 0; lista `INV` e `invPool` en `index.html`). Hay que repartir todos para poder aceptar. La ficha guarda los máximos nuevos (`mx`); "Restablecer ficha" vuelve a ese reparto, no al de la carta.
+- Bonus solitario (cambio del usuario): ya no está en la ficha ni se usa durante la partida. Es el botón "Juego solo" de la pantalla de escoger: suma 3 puntos de investigación para repartir.
+- Guiones (`olvido.md`, `animas.md`): Fase 2 explica el reparto y "Juego solo"; el jugador dice sus cambios al coger la carta ("He cambiado: Medicina 2, Charla 2"); Fase 3 los repite y el Máster usa esas cifras. Quitado el bonus del tutorial. Partes: 9.688/15.421 y 10.232/16.613 caracteres. Probado en local; sin probar en Android.
+- Ilustraciones: el usuario las sigue viendo "terribles" (7-12-2026) y pregunta si se pueden mejorar.
