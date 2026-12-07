@@ -173,3 +173,8 @@ Las pistas clave (relojería de Ribas, símbolo) las da más de una habilidad. S
 
 **Cierre:** cuando hayan investigado lo suficiente (y aceptado el caso), di: "El notario insiste: 'Id esta noche, si queréis.' Fuera sigue la niebla." Si aún no han añadido L2, recuérdalo.
 No cierres la partida ni preguntes qué falló: sigue en el lugar al que vayan. Eso solo se hace en el Final.
+
+## Después de la escena 1
+La partida sigue: el guion NO termina aquí. Los lugares L2 a L6 están escritos más arriba, en las secciones "L2 ·", "L3 ·", "L4 ·", "L5 ·" y "L6 ·". Cuando los jugadores vayan a un lugar, usa su sección. Eligen ellos el orden y pueden volver a lugares ya visitados, también a L1. La partida solo acaba con el Final (sección L2). Nunca digas que el guion se ha cortado o terminado.
+
+Fin del guion.
