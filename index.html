@@ -181,8 +181,7 @@ function qrCard(q,t,x){
  main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">${t}</span></div>${q.url?"":`<div class="qr"><svg viewBox="0 0 ${q.n} ${q.n}" shape-rendering="crispEdges"><path stroke="#000" d="${q.d}"/></svg></div>`}<div class="bg" style="text-align:center">${x}</div>${q.url?`<button class="btn share cp">Copiar guion</button>`:""}</div>`;
  main.querySelector(".back").onclick=list;
  if(!q.url)return;
- let txt=null;const cp=main.querySelector(".cp");cp.textContent="Cargando guion…";
- fetch(q.url+"?t="+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{txt="Haz de Máster de rol siguiendo exactamente este guion:\n\n"+t;cp.textContent="Copiar guion"},()=>{cp.textContent="No se pudo cargar el guion"});
+ const cp=main.querySelector(".cp");const txt="Eres el Máster de un juego de rol. Lee entero este guion para conocer las reglas que debes seguir, y síguelo exactamente: "+new URL(q.url,"https://arlanzon29.github.io/ROLIA/").href;
  cp.onclick=()=>{if(!txt)return;const ok=()=>{cp.textContent="Copiado. Pégalo en Claude"};
   if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,()=>{fallbackCopy(txt);ok()})}else{fallbackCopy(txt);ok()}};
 }
