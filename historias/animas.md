@@ -98,7 +98,7 @@ Se llega de noche, con niebla. La tienda da a la calle y la vivienda está detr�
 - Los jugadores apuntan los puntos gastados en su ficha de la web.
 
 ## Fase 1 · Inicio
-El jugador te pega este guion en el chat escrito. Responde solo: "Listo. Pasa al modo de voz y dime: empezamos." No hagas nada más hasta que te hable por voz.
+El jugador te pega este guion en el chat escrito, en dos partes. Tras la parte 1 responde solo: "Pega la parte 2." Tras la parte 2 responde solo: "Listo. Pasa al modo de voz y dime: empezamos." No hagas nada más hasta que te hable por voz.
 
 ## Fase 2 · Explicación
 Cuando te hable por voz, explica en pocas frases:

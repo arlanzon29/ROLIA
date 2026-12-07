@@ -142,7 +142,7 @@ function list(){
  showTitle(ST[story].t);
  if(me()===null){main.innerHTML=`<button class="btn back claude">Guion para Claude (Máster)</button><div class="sub" style="text-align:center">Escoge tu investigador</div><div class="pad">${P.map((p,i)=>`<button data-i="${i}"><b>${p[0]}</b><br>${NOM[p[0]]}<br><small>${p[1]}</small></button>`).join("")}</div><button class="btn share">QR para los demás jugadores</button><button class="btn reset home">Cambiar de historia</button>`;
   main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>invCard(+b.dataset.i,true));
-  main.querySelector(".share").onclick=()=>qrCard();main.querySelector(".claude").onclick=()=>{const c=ST[story].claude;qrCard(c,"Guion para Claude","Copia el guion y pégalo en un chat escrito de Claude. Cuando conteste, pasa al modo de voz.")};main.querySelector(".home").onclick=()=>{setStory(null);list()};}
+  main.querySelector(".share").onclick=()=>qrCard();main.querySelector(".claude").onclick=()=>{const c=ST[story].claude;qrCard(c,"Guion para Claude","Copia la parte 1 y pégala en un chat escrito de Claude. Cuando conteste, copia y pega la parte 2. Cuando vuelva a contestar, pasa al modo de voz.")};main.querySelector(".home").onclick=()=>{setStory(null);list()};}
  else if(tab==="p"){invCard(me(),false)}
  else if(tab==="l"){const ml=myLocs();main.innerHTML=`<div class="pad" style="grid-template-columns:1fr">${locs().map((l,i)=>ml.includes(i+1)?`<button data-i="${i}"><b>${l[0]}</b> · ${l[1]}</button>`:"").join("")}</div><button class="btn share add">+ Añadir lugar</button>`;
   main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>locCard(+b.dataset.i));
@@ -178,13 +178,18 @@ function locCard(i){
 }
 function qrCard(q,t,x){
  if(!q){q={n:33,d:ST[story].qr};t="Entrar en la historia";x="Los demás jugadores escanean este código y entran directamente a escoger su investigador."}
- main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">${t}</span></div>${q.url?"":`<div class="qr"><svg viewBox="0 0 ${q.n} ${q.n}" shape-rendering="crispEdges"><path stroke="#000" d="${q.d}"/></svg></div>`}<div class="bg" style="text-align:center">${x}</div>${q.url?`<button class="btn share cp">Copiar guion</button>`:""}</div>`;
+ main.innerHTML=back()+`<div class="card"><div class="head"><span class="name">${t}</span></div>${q.url?"":`<div class="qr"><svg viewBox="0 0 ${q.n} ${q.n}" shape-rendering="crispEdges"><path stroke="#000" d="${q.d}"/></svg></div>`}<div class="bg" style="text-align:center">${x}</div>${q.url?`<button class="btn share cp">Copiar parte 1</button><button class="btn share cp">Copiar parte 2</button>`:""}</div>`;
  main.querySelector(".back").onclick=list;
  if(!q.url)return;
- const cp=main.querySelector(".cp");const txt="Eres el Máster de un juego de rol. Lee entero este guion para conocer las reglas que debes seguir, y síguelo exactamente: "+new URL(q.url,"https://arlanzon29.github.io/ROLIA/").href;
- cp.onclick=()=>{if(!txt)return;const ok=()=>{cp.textContent="Copiado. Pégalo en Claude"};
-  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,()=>{fallbackCopy(txt);ok()})}else{fallbackCopy(txt);ok()}};
+ const cps=[...main.querySelectorAll(".cp")];let parts=null;cps.forEach(b=>b.textContent="Cargando guion…");
+ fetch(q.url+"?t="+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{parts=splitGuion(t);cps.forEach((b,i)=>b.textContent="Copiar parte "+(i+1))},()=>cps.forEach(b=>b.textContent="No se pudo cargar el guion"));
+ cps.forEach((b,i)=>b.onclick=()=>{if(!parts)return;const txt=parts[i];const ok=()=>{b.textContent="Parte "+(i+1)+" copiada. Pégala en Claude"};
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,()=>{fallbackCopy(txt);ok()})}else{fallbackCopy(txt);ok()}});
 }
+// La app de Claude en Android corta lo pegado en 20.000 caracteres: el guion se copia en dos partes, partido por secciones (##).
+function splitGuion(t){const s=t.replace(/\r\n/g,"\n").split(/\n(?=## )/);let a="",i=0;while(i<s.length-1&&(a+s[i]).length<t.length/2){a+=(a?"\n":"")+s[i];i++}
+ return["Haz de Máster de rol siguiendo exactamente este guion. Te lo paso en dos partes porque es largo. Esta es la parte 1 de 2. No hagas nada todavía: responde solo «Pega la parte 2».\n\n"+a,
+  "Parte 2 de 2 del guion (continúa la parte 1; las dos forman un solo guion). Ahora sigue la Fase 1.\n\n"+s.slice(i).join("\n")]}
 function fallbackCopy(s){const t=document.createElement("textarea");t.value=s;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove()}
 const myLocs=()=>store.get("locs_"+story)||[1];
 function addLoc(){
