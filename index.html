@@ -90,12 +90,7 @@ const SEC={
 3:"El colgante está caliente al tacto, como si latiera. Notas que algo, lejos de aquí, sabe que lo tienes.",
 4:"Una de las voces que susurran en la casa dice tu nombre. No sabes cómo lo sabe.",
 5:"Al mirar el cuerpo de Varela, sientes que te está mirando él a ti. Y que lleva años esperando a alguien que durmiera aquí.",
-6:"Pasos lentos y arañazos. No vienen de ninguna sala de la casa: vienen de más abajo.",
-7:"En un punto de la cocina el suelo suena distinto. No hay polvo en esas juntas, como si alguien las limpiara.",
-8:"La prensa vieja lo llamaba «el boticario que no dormía». De su entierro, ni una línea.",
-9:"Los de la cofradía «ataban lo que no descansa a lo que más amó en vida». Sus libros se «devolvían a la ceniza». Alguien arrancó con cuidado la página siguiente. En el margen, apenas visible, una llama. Al pie, en latín: «quien duerme, alimenta».",
-10:"En el bar, nadie mira hacia la calle del Olvido. César, secando vasos sin mirarlos, dijo en voz baja: «Esa luz viene de debajo de la cocina. Siempre ha venido de debajo.»",
-11:"Tomás Ibáñez lleva semanas sin dormir y no parece cansado. Parece lleno. Dijo que estaba debajo, y al decirlo movió las manos como quien remueve una olla."
+6:"Tomás Ibáñez lleva semanas sin dormir y no parece cansado. Parece lleno. Dijo que estaba debajo, y al decirlo movió las manos como quien remueve una olla."
 };
 const ILL_ANIMAS={
 L1:sv(`<path d="M0 205H200V230H0Z" fill="#0b0c0e"/><rect x="36" y="62" width="128" height="143" fill="${D}" stroke="${G}" stroke-width="2"/><path d="M30 62H170" stroke="${G}" stroke-width="5"/>${[52,124].map(x=>`<path d="M${x} 112V86A12 12 0 0 1 ${x+24} 86V112Z" fill="${x>100?Y:"#0b0c0e"}" opacity="${x>100?.8:1}" stroke="${G}"/>`).join("")}<path d="M86 205V160A14 14 0 0 1 114 160V205Z" fill="#0b0c0e" stroke="${G}"/><rect x="122" y="150" width="34" height="22" fill="${Y}" stroke="${G}"/><text x="139" y="164" font-size="7" text-anchor="middle" fill="#101214" font-family="Georgia" font-weight="bold">NOTARÍA</text><rect x="80" y="200" width="40" height="5" fill="${G}"/><rect y="186" width="200" height="10" fill="${K}" opacity=".08"/><rect y="172" width="200" height="8" fill="${K}" opacity=".06"/>`),
@@ -106,15 +101,10 @@ const SEC_ANIMAS={
 3:"El reloj de bolsillo está parado, pero lo notas latir contra la palma, como un pulso. Notas que algo, lejos de aquí, sabe que lo tienes.",
 4:"Una voz, pegada a tu nuca, empezó a contar tus horas. Se calló antes de llegar al final.",
 5:"Al mirar el cuerpo de Ribas, ves que su cara es más joven que la tuya. Sientes que te está mirando él a ti. Y que lleva años esperando a alguien que durmiera aquí.",
-6:"Un tictac lento, más lento que el de ningún reloj, y algo que respira. No viene de ninguna sala de la casa: viene de dentro de las paredes.",
-7:"Detrás del reloj de pie, la pared suena hueca. En el polvo del suelo hay un arco limpio, como si alguien apartara el reloj a menudo.",
-8:"La prensa vieja lo llamaba «el relojero que no envejecía». De su entierro, ni una línea.",
-9:"En las notas de la cofradía: «el cuerpo guarda la hora; el libro guarda la cuenta». Más abajo: «lo que no descansa, a la ceniza». Alguien arrancó con cuidado la página siguiente. En el margen, apenas visible, una llama. Al pie, en latín: «quien duerme, alimenta».",
-10:"En el bar, nadie mira hacia la relojería. Remedios, limpiando la barra sin mirarla, dijo en voz baja: «Ese tictac sale de detrás del reloj grande. Siempre ha salido de detrás.»",
-11:"Lucía Navas tiene treinta y cuatro años y el pelo blanco. No duerme desde que salió de la relojería. Dijo que estaba detrás, y al decirlo movió un dedo de lado a lado, despacio, como un péndulo."
+6:"Lucía Navas tiene treinta y cuatro años y el pelo blanco. No duerme desde que salió de la relojería. Dijo que estaba detrás, y al decirlo movió un dedo de lado a lado, despacio, como un péndulo."
 };
-const TIT={1:"La llave de Ferrer",2:"Los sueños de Ferrer",3:"El colgante",4:"Una voz en la casa",5:"Lo que te mira",6:"Los ruidos",7:"Un suelo que suena distinto",8:"El boticario que no dormía",9:"Una palabra repetida",10:"Nadie mira a la calle",11:"Tomás Ibáñez"};
-const TIT_ANIMAS={1:"La llave del notario",2:"Las noches del notario",3:"El reloj de bolsillo",4:"Una voz que cuenta",5:"Lo que te mira",6:"Los ruidos",7:"Una pared que suena hueca",8:"El relojero que no envejecía",9:"Una página arrancada",10:"Nadie mira a la tienda",11:"Lucía Navas"};
+const TIT={1:"La llave de Ferrer",2:"Los sueños de Ferrer",3:"El colgante",4:"Una voz en la casa",5:"Lo que te mira",6:"Tomás Ibáñez"};
+const TIT_ANIMAS={1:"La llave del notario",2:"Las noches del notario",3:"El reloj de bolsillo",4:"Una voz que cuenta",5:"Lo que te mira",6:"Lucía Navas"};
 const MAP_ANIMAS=MAP_L2.replace(">Recibidor<",">Tienda<").replace(">Salón<",">Comedor<").replace(">Cocina<",">Taller<").replace(">Dormitorio infantil<",">Dormitorio<");
 const $=s=>document.querySelector(s),main=$("#main");
 const mem={};const store={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return mem[k]||null}},set:(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -132,7 +122,7 @@ function home(){
  main.querySelectorAll(".pad button").forEach(b=>b.onclick=()=>{setStory(b.dataset.k);list()});
 }
 function skills(s){return s.split(", ").map(x=>{const m=x.match(/^(.*?) (\d+)(.*)$/);return{n:m[1]+(m[3]||""),v:+m[2]}})}
-function state(p){let s=store.get("inv_"+p[0]);if(!s){s={Salud:p[4],Estabilidad:p[5],Cordura:p[6],sk:{}};[...skills(p[2]),...skills(p[3])].forEach(k=>s.sk[k.n]=k.v);store.set("inv_"+p[0],s)}return s}
+function state(p){let s=store.get("inv_"+p[0]);if(!s){s={Salud:p[4],Estabilidad:p[5],Cordura:p[6],sk:{}};[...skills(p[2]),...skills(p[3])].forEach(k=>s.sk[k.n]=k.v);store.set("inv_"+p[0],s)}if(s.Bonus===undefined)s.Bonus=3;return s}
 function showTitle(t){$("#ttl").textContent=t}
 const me=()=>{const v=store.get("pj_"+story);return typeof v==="number"?v:null};
 function setMe(v){store.set("pj_"+story,v)}
@@ -158,7 +148,7 @@ function invCard(i,pick){
  const sk=(t)=>skills(t).map(k=>`<div class="row"><span>${k.n}</span><span class="ctl"><button data-s="${k.n}" data-d="-1">−</button><span class="v">${s.sk[k.n]} / ${k.v}</span><button data-s="${k.n}" data-d="1">+</button></span></div>`).join("");
  const ro=k=>`<div class="row"><span>${k.n}</span><span class="v">${k.v}</span></div>`;
  const body=pick?`<div class="sec">Investigación</div>${skills(p[2]).map(ro).join("")}<div class="sec">General</div>${skills(p[3]).map(ro).join("")}<div class="sec">Estado</div>${["Salud","Estabilidad","Cordura"].map((k,j)=>ro({n:k,v:p[4+j]})).join("")}`
-  :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="sec">Dado</div><div class="row"><span id="die" style="font-size:44px;color:var(--acc);min-width:60px;text-align:center">${lastDie||"?"}</span><button class="btn roll" style="padding:12px 20px">Tirar dado</button></div>`;
+  :`<div class="sec">Investigación</div>${sk(p[2])}<div class="sec">General</div>${sk(p[3])}<div class="sec">Estado</div>${stat("Salud")}${stat("Estabilidad")}${stat("Cordura")}<div class="sec">Bonus solitario</div><div class="bg">Solo si juegas solo: 3 puntos que puedes sumar cuando quieras a cualquier habilidad. Resta aquí cada punto que uses y díselo al Máster.</div>${stat("Bonus").replace(">Bonus<",">Puntos<")}<div class="sec">Dado</div><div class="row"><span id="die" style="font-size:44px;color:var(--acc);min-width:60px;text-align:center">${lastDie||"?"}</span><button class="btn roll" style="padding:12px 20px">Tirar dado</button></div>`;
  main.innerHTML=(pick?back():"")+`<div class="card"><div class="head"><span class="code">${p[0]}</span><span class="name">${NOM[p[0]]}</span></div><div class="sub">${p[1]}</div><div class="art">${ILL[p[0]]}</div>${body}<div class="bg">${p[7]}</div></div>`
   +(pick?`<button class="btn share ok">Aceptar este investigador</button>`:`<button class="btn reset">Restablecer ficha</button><button class="btn reset chg">Cambiar de investigador</button>`);
  if(pick){main.querySelector(".back").onclick=list;main.querySelector(".ok").onclick=()=>{setMe(i);tab="p";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t==="p"));scrollTo(0,0);list()};return}
@@ -167,7 +157,7 @@ function invCard(i,pick){
  main.querySelector(".chg").onclick=()=>{store.set("secs_"+story,[]);store.set("locs_"+story,[1]);setMe(null);scrollTo(0,0);list()};
  main.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
   const d=+b.dataset.d;
-  if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d)}
+  if(b.dataset.k){s[b.dataset.k]=Math.max(0,s[b.dataset.k]+d);if(b.dataset.k==="Bonus")s.Bonus=Math.min(3,s.Bonus)}
   else{const mx=[...skills(p[2]),...skills(p[3])].find(k=>k.n===b.dataset.s).v;s.sk[b.dataset.s]=Math.min(mx,Math.max(0,s.sk[b.dataset.s]+d))}
   store.set("inv_"+p[0],s);invCard(i)});
 }
